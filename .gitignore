@@ -1,9 +1,10 @@
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.coverage
-htmlcov/
-.venv/
-venv/
-.DS_Store
-tests/data_fake/*.csv
+# Datos y artefactos generados: no subir a un repositorio público sin permiso.
+data/raw/*.csv
+data/processed/*.csv
+data/synthetic/*.csv
+models/*.joblib
+docs/ml/predicciones_*.csv

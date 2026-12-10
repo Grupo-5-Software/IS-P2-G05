@@ -1,0 +1,3 @@
+train {'original': {'registros': 332278, 'eventos': {'salto_voltaje': 267, 'bloqueo_prolongado': 0}}, 'semisintetico': {'registros': 328768, 'eventos': {'salto_voltaje': 327, 'bloqueo_prolongado': 60}}}
+test {'original': {'registros': 83070, 'eventos': {'salto_voltaje': 0, 'bloqueo_prolongado': 0}}, 'semisintetico': {'registros': 82176, 'eventos': {'salto_voltaje': 15, 'bloqueo_prolongado': 15}}}
+Generación completada: 224 eventos y controles.

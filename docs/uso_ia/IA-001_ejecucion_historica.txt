@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/IS-P2-G05_incremento01
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 49 items
+
+tests/test_dataset_real.py::test_ttc4_real_conservacion PASSED           [  2%]
+tests/test_dispositivo.py::test_registrar_y_consultar PASSED             [  4%]
+tests/test_dispositivo.py::test_copia_independiente PASSED               [  6%]
+tests/test_dispositivo.py::test_reimportacion_idempotente PASSED         [  8%]
+tests/test_dispositivo.py::test_rechaza_otro_dispositivo PASSED          [ 10%]
+tests/test_dispositivo.py::test_seleccion_invalida[tiempo0] PASSED       [ 12%]
+tests/test_dispositivo.py::test_seleccion_invalida[tiempo1] PASSED       [ 14%]
+tests/test_dispositivo.py::test_seleccion_invalida[sin fecha] PASSED     [ 16%]
+tests/test_dispositivo.py::test_seleccion_invalida[2025-04-04] PASSED    [ 18%]
+tests/test_dispositivo.py::test_registro_de_resultados_sin_ml PASSED     [ 20%]
+tests/test_dispositivo.py::test_resultados_invalidos_no_modifican PASSED [ 22%]
+tests/test_lector_csv.py::test_lectura_y_asociacion PASSED               [ 24%]
+tests/test_lector_csv.py::test_fechas_con_y_sin_fracciones PASSED        [ 26%]
+tests/test_lector_csv.py::test_offset_equivalente PASSED                 [ 28%]
+tests/test_lector_csv.py::test_dos_canales_en_un_instante PASSED         [ 30%]
+tests/test_lector_csv.py::test_no_cruza_circuitos PASSED                 [ 32%]
+tests/test_lector_csv.py::test_mediciones_incompletas PASSED             [ 34%]
+tests/test_lector_csv.py::test_archivo_con_un_solo_tipo[fila0] PASSED    [ 36%]
+tests/test_lector_csv.py::test_archivo_con_un_solo_tipo[fila1] PASSED    [ 38%]
+tests/test_lector_csv.py::test_registros_invalidos[0-desconocido-Tipo de medici\xf3n] PASSED [ 40%]
+tests/test_lector_csv.py::test_registros_invalidos[1-sin fecha-ISO 8601] PASSED [ 42%]
+tests/test_lector_csv.py::test_registros_invalidos[1-2025-04-04T22:00:00-ISO 8601] PASSED [ 44%]
+tests/test_lector_csv.py::test_registros_invalidos[1-2025-02-31T22:00:00Z-inv\xe1lida] PASSED [ 46%]
+tests/test_lector_csv.py::test_registros_invalidos[2-a-Canal incompatible] PASSED [ 48%]
+tests/test_lector_csv.py::test_registros_invalidos[3--campos vac\xedos] PASSED [ 51%]
+tests/test_lector_csv.py::test_registros_invalidos[5-texto-n\xfameros finitos] PASSED [ 53%]
+tests/test_lector_csv.py::test_registros_invalidos[5-inf-n\xfameros finitos] PASSED [ 55%]
+tests/test_lector_csv.py::test_registros_invalidos[5-2-0 o 1] PASSED     [ 57%]
+tests/test_lector_csv.py::test_registros_invalidos[5--campos vac\xedos] PASSED [ 59%]
+tests/test_lector_csv.py::test_columnas_faltantes PASSED                 [ 61%]
+tests/test_lector_csv.py::test_columnas_extra PASSED                     [ 63%]
+tests/test_lector_csv.py::test_fila_con_campo_extra PASSED               [ 65%]
+tests/test_lector_csv.py::test_csv_vacio PASSED                          [ 67%]
+tests/test_lector_csv.py::test_archivo_inexistente PASSED                [ 69%]
+tests/test_lector_csv.py::test_duplicados PASSED                         [ 71%]
+tests/test_lector_csv.py::test_nombre_inconsistente PASSED               [ 73%]
+tests/test_lector_csv.py::test_orden_y_flujo_de_bytes PASSED             [ 75%]
+tests/test_lector_csv.py::test_identificadores_con_ceros PASSED          [ 77%]
+tests/test_servicio_mediciones.py::test_importacion_e_identificacion PASSED [ 79%]
+tests/test_servicio_mediciones.py::test_contexto_explicito PASSED        [ 81%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto0] PASSED [ 83%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto1] PASSED [ 85%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto2] PASSED [ 87%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto3] PASSED [ 89%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto4] PASSED [ 91%]
+tests/test_servicio_mediciones.py::test_importa_varios_dispositivos PASSED [ 93%]
+tests/test_servicio_mediciones.py::test_importaciones_disjuntas PASSED   [ 95%]
+tests/test_servicio_mediciones.py::test_conflicto_importacion_atomica PASSED [ 97%]
+tests/test_servicio_mediciones.py::test_contexto_contradictorio PASSED   [100%]
+
+============================== 49 passed in 3.94s ==============================

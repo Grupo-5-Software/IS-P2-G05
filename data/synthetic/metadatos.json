@@ -1,0 +1,63 @@
+{
+  "csv_sha256": "76c3e8efdc2536a3a35e38a1fd4760d4402410406af3a26a71ae3351f3eb2cb3",
+  "instantes_originales": 138448,
+  "instantes_train": 110758,
+  "instantes_test": 27690,
+  "corte_utc": "2025-04-24T00:30:47.094000+00:00",
+  "limites_train": {
+    "voltageReceiver1/a": [
+      0.0,
+      1.824
+    ],
+    "voltageReceiver1/b": [
+      0.0,
+      1.824
+    ],
+    "voltageReceiver2/a": [
+      0.0,
+      1.624
+    ],
+    "voltageReceiver2/b": [
+      0.0,
+      1.671
+    ]
+  },
+  "semillas": {
+    "train": 42,
+    "test": 907
+  },
+  "particiones": {
+    "train": {
+      "original": {
+        "registros": 332278,
+        "eventos": {
+          "salto_voltaje": 267,
+          "bloqueo_prolongado": 0
+        }
+      },
+      "semisintetico": {
+        "registros": 328768,
+        "eventos": {
+          "salto_voltaje": 327,
+          "bloqueo_prolongado": 60
+        }
+      }
+    },
+    "test": {
+      "original": {
+        "registros": 83070,
+        "eventos": {
+          "salto_voltaje": 0,
+          "bloqueo_prolongado": 0
+        }
+      },
+      "semisintetico": {
+        "registros": 82176,
+        "eventos": {
+          "salto_voltaje": 15,
+          "bloqueo_prolongado": 15
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Salida de IA-002 (índice de artefactos generados)
+
+La salida principal es el ZIP de V1: ocho clases implementadas, adaptadores web y HTTP, scripts de simulación y entrenamiento, datos originales y semisintéticos, modelos y resultados reales. Véase `README.md` para decisiones y limitaciones, `docs/ml/metricas.json` para métricas y `docs/ml/entrenamiento.txt` para salida de ejecución. No se incluyeron tests nuevos ni se ejecutaron pruebas de software. Los resultados ML son desfavorables (0/15 eventos anticipados de cada tipo en el conjunto reservado semisintético). La respuesta textual completa de ChatGPT y las capturas deben ser conservadas por el grupo.
