@@ -3,233 +3,619 @@
   "semilla": 42,
   "paso_segundos": 10,
   "horizonte_segundos": 60,
+  "gap_segundos": 780,
   "ventanas_train": 165030,
-  "caracteristicas": 143,
+  "caracteristicas": 158,
   "positivas_train": {
-    "salto_voltaje": 770,
-    "bloqueo_prolongado": 360
+    "salto_voltaje": 1631,
+    "bloqueo_prolongado": 360,
+    "estado_ocupacion": 948
   },
   "cv": {
     "salto_voltaje": {
-      "RandomForest": {
+      "Persistencia": {
         "folds": [
           {
             "fold": 1,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-09T16:34:10+00:00",
-            "validacion_inicio": "2025-04-09T16:39:20+00:00",
-            "validacion_fin": "2025-04-14T11:15:20+00:00",
-            "train_ventanas": 41229,
-            "train_muestreadas": 4998,
-            "validacion": 41257,
-            "positivas_validacion": 228,
-            "average_precision": 0.3847470730574661
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 41175,
+            "validacion": 41247,
+            "positivos": 463,
+            "average_precision": 0.11622458064152977
           },
           {
             "fold": 2,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-14T11:10:20+00:00",
-            "validacion_inicio": "2025-04-14T11:15:30+00:00",
-            "validacion_fin": "2025-04-19T05:51:30+00:00",
-            "train_ventanas": 82486,
-            "train_muestreadas": 9786,
-            "validacion": 41257,
-            "positivas_validacion": 117,
-            "average_precision": 0.07784619136046676
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 82440,
+            "validacion": 41247,
+            "positivos": 333,
+            "average_precision": 0.20141831104887903
           },
           {
             "fold": 3,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-19T05:46:30+00:00",
-            "validacion_inicio": "2025-04-19T05:51:40+00:00",
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
             "validacion_fin": "2025-04-24T00:27:40+00:00",
-            "train_ventanas": 123743,
-            "train_muestreadas": 12243,
-            "validacion": 41257,
-            "positivas_validacion": 187,
-            "average_precision": 0.2997946160752968
+            "train_ajuste": 123705,
+            "validacion": 41247,
+            "positivos": 410,
+            "average_precision": 0.24601126618670816
           }
         ],
         "oof": {
-          "ventanas": 123771,
-          "positivas": 532,
-          "umbral": 0.5921001785727585,
-          "TN": 123180,
-          "FP": 59,
-          "FN": 374,
-          "TP": 158,
-          "precision": 0.728110599078341,
-          "recall": 0.29699248120300753,
-          "f1": 0.4218958611481976,
-          "average_precision": 0.27207654714816026,
-          "ventanas_falsa_alarma_por_hora": 0.17160724240734906
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.5,
+          "TN": 122197,
+          "FP": 338,
+          "FN": 816,
+          "TP": 390,
+          "precision": 0.5357142857142857,
+          "recall": 0.32338308457711445,
+          "f1": 0.40330920372285417,
+          "average_precision": 0.17983535715435892,
+          "ventanas_falsa_alarma_por_hora": 0.9833442432176885
         },
-        "ajuste_final_ventanas": 16170
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.17983535715435892
       },
       "RegresionLogistica": {
         "folds": [
           {
             "fold": 1,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-09T16:34:10+00:00",
-            "validacion_inicio": "2025-04-09T16:39:20+00:00",
-            "validacion_fin": "2025-04-14T11:15:20+00:00",
-            "train_ventanas": 41229,
-            "train_muestreadas": 4998,
-            "validacion": 41257,
-            "positivas_validacion": 228,
-            "average_precision": 0.306680571465923
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 8925,
+            "validacion": 41247,
+            "positivos": 463,
+            "average_precision": 0.41661529810620634
           },
           {
             "fold": 2,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-14T11:10:20+00:00",
-            "validacion_inicio": "2025-04-14T11:15:30+00:00",
-            "validacion_fin": "2025-04-19T05:51:30+00:00",
-            "train_ventanas": 82486,
-            "train_muestreadas": 9786,
-            "validacion": 41257,
-            "positivas_validacion": 117,
-            "average_precision": 0.061807017450748916
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 18648,
+            "validacion": 41247,
+            "positivos": 333,
+            "average_precision": 0.3755469865002568
           },
           {
             "fold": 3,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-19T05:46:30+00:00",
-            "validacion_inicio": "2025-04-19T05:51:40+00:00",
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
             "validacion_fin": "2025-04-24T00:27:40+00:00",
-            "train_ventanas": 123743,
-            "train_muestreadas": 12243,
-            "validacion": 41257,
-            "positivas_validacion": 187,
-            "average_precision": 0.08434030804861258
+            "train_ajuste": 25641,
+            "validacion": 41247,
+            "positivos": 410,
+            "average_precision": 0.373768756159227
           }
         ],
         "oof": {
-          "ventanas": 123771,
-          "positivas": 532,
-          "umbral": 0.9871265376674097,
-          "TN": 123137,
-          "FP": 102,
-          "FN": 423,
-          "TP": 109,
-          "precision": 0.5165876777251185,
-          "recall": 0.20488721804511278,
-          "f1": 0.2934051144010767,
-          "average_precision": 0.1702076379076034,
-          "ventanas_falsa_alarma_por_hora": 0.2966769275516882
-        }
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.9393650227091492,
+          "TN": 121904,
+          "FP": 631,
+          "FN": 674,
+          "TP": 532,
+          "precision": 0.45743766122098023,
+          "recall": 0.44112769485903813,
+          "f1": 0.4491346559729844,
+          "average_precision": 0.3841081245283556,
+          "ventanas_falsa_alarma_por_hora": 1.835769874172667
+        },
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.3841081245283556
+      },
+      "RandomForest": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 8925,
+            "validacion": 41247,
+            "positivos": 463,
+            "average_precision": 0.5497657042152921
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 18648,
+            "validacion": 41247,
+            "positivos": 333,
+            "average_precision": 0.5900775451185328
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 25641,
+            "validacion": 41247,
+            "positivos": 410,
+            "average_precision": 0.6719268184338975
+          }
+        ],
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.6618499998469567,
+          "TN": 122379,
+          "FP": 156,
+          "FN": 589,
+          "TP": 617,
+          "precision": 0.7981888745148771,
+          "recall": 0.511608623548922,
+          "f1": 0.6235472460838808,
+          "average_precision": 0.5923684401679111,
+          "ventanas_falsa_alarma_por_hora": 0.4538511891773947
+        },
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.5923684401679111
+      },
+      "HistGradientBoosting": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 8925,
+            "validacion": 41247,
+            "positivos": 463,
+            "average_precision": 0.5312222307971358
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 18648,
+            "validacion": 41247,
+            "positivos": 333,
+            "average_precision": 0.5907343696771775
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 25641,
+            "validacion": 41247,
+            "positivos": 410,
+            "average_precision": 0.6298069484280522
+          }
+        ],
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.8407713586101938,
+          "TN": 122249,
+          "FP": 286,
+          "FN": 548,
+          "TP": 658,
+          "precision": 0.6970338983050848,
+          "recall": 0.5456053067993366,
+          "f1": 0.6120930232558139,
+          "average_precision": 0.5715666805001016,
+          "ventanas_falsa_alarma_por_hora": 0.8320605134918903
+        },
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.5715666805001016
       }
     },
     "bloqueo_prolongado": {
-      "RandomForest": {
+      "Persistencia": {
         "folds": [
           {
             "fold": 1,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-09T16:34:10+00:00",
-            "validacion_inicio": "2025-04-09T16:39:20+00:00",
-            "validacion_fin": "2025-04-14T11:15:20+00:00",
-            "train_ventanas": 41229,
-            "train_muestreadas": 2016,
-            "validacion": 41257,
-            "positivas_validacion": 96,
-            "average_precision": 0.002568336774048766
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 41175,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.002181976871045167
           },
           {
             "fold": 2,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-14T11:10:20+00:00",
-            "validacion_inicio": "2025-04-14T11:15:30+00:00",
-            "validacion_fin": "2025-04-19T05:51:30+00:00",
-            "train_ventanas": 82486,
-            "train_muestreadas": 4032,
-            "validacion": 41257,
-            "positivas_validacion": 90,
-            "average_precision": 0.0030166379471962823
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 82440,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.002181976871045167
           },
           {
             "fold": 3,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-19T05:46:30+00:00",
-            "validacion_inicio": "2025-04-19T05:51:40+00:00",
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
             "validacion_fin": "2025-04-24T00:27:40+00:00",
-            "train_ventanas": 123743,
-            "train_muestreadas": 5922,
-            "validacion": 41257,
-            "positivas_validacion": 78,
-            "average_precision": 0.03288769876661976
+            "train_ajuste": 123705,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.002181976871045167
           }
         ],
         "oof": {
-          "ventanas": 123771,
-          "positivas": 264,
-          "umbral": 0.641494990202871,
-          "TN": 123399,
-          "FP": 108,
-          "FN": 258,
-          "TP": 6,
-          "precision": 0.05263157894736842,
-          "recall": 0.022727272727272728,
-          "f1": 0.031746031746031744,
-          "average_precision": 0.003600698185619856,
-          "ventanas_falsa_alarma_por_hora": 0.3141285115253169
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.5,
+          "TN": 122518,
+          "FP": 953,
+          "FN": 270,
+          "TP": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": 0.002181976871045167,
+          "ventanas_falsa_alarma_por_hora": 2.772565277474725
         },
-        "ajuste_final_ventanas": 7560
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.002181976871045167
       },
       "RegresionLogistica": {
         "folds": [
           {
             "fold": 1,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-09T16:34:10+00:00",
-            "validacion_inicio": "2025-04-09T16:39:20+00:00",
-            "validacion_fin": "2025-04-14T11:15:20+00:00",
-            "train_ventanas": 41229,
-            "train_muestreadas": 2016,
-            "validacion": 41257,
-            "positivas_validacion": 96,
-            "average_precision": 0.002548109408569678
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 1890,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.1079246005263002
           },
           {
             "fold": 2,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-14T11:10:20+00:00",
-            "validacion_inicio": "2025-04-14T11:15:30+00:00",
-            "validacion_fin": "2025-04-19T05:51:30+00:00",
-            "train_ventanas": 82486,
-            "train_muestreadas": 4032,
-            "validacion": 41257,
-            "positivas_validacion": 90,
-            "average_precision": 0.0018695308425541314
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 3780,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.15000910406067827
           },
           {
             "fold": 3,
-            "train_inicio": "2025-04-04T22:02:50+00:00",
-            "train_fin": "2025-04-19T05:46:30+00:00",
-            "validacion_inicio": "2025-04-19T05:51:40+00:00",
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
             "validacion_fin": "2025-04-24T00:27:40+00:00",
-            "train_ventanas": 123743,
-            "train_muestreadas": 5922,
-            "validacion": 41257,
-            "positivas_validacion": 78,
-            "average_precision": 0.0018584213117500497
+            "train_ajuste": 5670,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.1759368183107579
           }
         ],
         "oof": {
-          "ventanas": 123771,
-          "positivas": 264,
-          "umbral": 0.08217773347898376,
-          "TN": 14861,
-          "FP": 108646,
-          "FN": 21,
-          "TP": 243,
-          "precision": 0.0022316303758873716,
-          "recall": 0.9204545454545454,
-          "f1": 0.00445246580487939,
-          "average_precision": 0.0019923146118326768,
-          "ventanas_falsa_alarma_por_hora": 316.00746539981094
-        }
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.9861512333435432,
+          "TN": 123035,
+          "FP": 436,
+          "FN": 113,
+          "TP": 157,
+          "precision": 0.26475548060708265,
+          "recall": 0.5814814814814815,
+          "f1": 0.3638470451911935,
+          "average_precision": 0.13639685178795882,
+          "ventanas_falsa_alarma_por_hora": 1.2684558877009235
+        },
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.13639685178795882
+      },
+      "RandomForest": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 1890,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.36151308056817133
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 3780,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.43943100428404214
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 5670,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.5124835620472524
+          }
+        ],
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.693953747211925,
+          "TN": 123343,
+          "FP": 128,
+          "FN": 94,
+          "TP": 176,
+          "precision": 0.5789473684210527,
+          "recall": 0.6518518518518519,
+          "f1": 0.6132404181184669,
+          "average_precision": 0.44015945964048386,
+          "ventanas_falsa_alarma_por_hora": 0.3723907193250418
+        },
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.44015945964048386
+      },
+      "HistGradientBoosting": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 1890,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.49525771770788984
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 3780,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.46843405198132015
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 5670,
+            "validacion": 41247,
+            "positivos": 90,
+            "average_precision": 0.44102587482507466
+          }
+        ],
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.665284297575167,
+          "TN": 123336,
+          "FP": 135,
+          "FN": 93,
+          "TP": 177,
+          "precision": 0.5673076923076923,
+          "recall": 0.6555555555555556,
+          "f1": 0.6082474226804123,
+          "average_precision": 0.43321845746382137,
+          "ventanas_falsa_alarma_por_hora": 0.39275583678813003
+        },
+        "ap_estado_actual_libre": null,
+        "criterio_seleccion": 0.43321845746382137
+      }
+    },
+    "estado_ocupacion": {
+      "Persistencia": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 40669,
+            "validacion": 40693,
+            "positivos": 287,
+            "average_precision": 0.3415350286959866
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 81380,
+            "validacion": 40681,
+            "positivos": 172,
+            "average_precision": 0.3005923164346577
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 122079,
+            "validacion": 40714,
+            "positivos": 173,
+            "average_precision": 0.22147848284906166
+          }
+        ],
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.5,
+          "TN": 121166,
+          "FP": 290,
+          "FN": 290,
+          "TP": 342,
+          "precision": 0.5411392405063291,
+          "recall": 0.5411392405063291,
+          "f1": 0.5411392405063291,
+          "average_precision": 0.29520701343910727,
+          "ventanas_falsa_alarma_por_hora": 0.8551208964025949
+        },
+        "ap_estado_actual_libre": 0.002387695955737057,
+        "criterio_seleccion": 0.14879735469742217
+      },
+      "RegresionLogistica": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 6636,
+            "validacion": 40693,
+            "positivos": 287,
+            "average_precision": 0.44758548072525417
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 12663,
+            "validacion": 40681,
+            "positivos": 172,
+            "average_precision": 0.3829140965826976
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 16275,
+            "validacion": 40714,
+            "positivos": 173,
+            "average_precision": 0.4031812889128315
+          }
+        ],
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.9999990054372383,
+          "TN": 121321,
+          "FP": 135,
+          "FN": 346,
+          "TP": 286,
+          "precision": 0.6793349168646081,
+          "recall": 0.4525316455696203,
+          "f1": 0.5432098765432098,
+          "average_precision": 0.4090248836787674,
+          "ventanas_falsa_alarma_por_hora": 0.398073520739139
+        },
+        "ap_estado_actual_libre": 0.007587026055788105,
+        "criterio_seleccion": 0.20830595486727774
+      },
+      "RandomForest": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 6636,
+            "validacion": 40693,
+            "positivos": 287,
+            "average_precision": 0.587975449361551
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 12663,
+            "validacion": 40681,
+            "positivos": 172,
+            "average_precision": 0.57918802716191
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 16275,
+            "validacion": 40714,
+            "positivos": 173,
+            "average_precision": 0.7076683524266755
+          }
+        ],
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.6604917643675179,
+          "TN": 121370,
+          "FP": 86,
+          "FN": 262,
+          "TP": 370,
+          "precision": 0.8114035087719298,
+          "recall": 0.5854430379746836,
+          "f1": 0.6801470588235294,
+          "average_precision": 0.6213437416821896,
+          "ventanas_falsa_alarma_por_hora": 0.2535875761745626
+        },
+        "ap_estado_actual_libre": 0.17420574300599992,
+        "criterio_seleccion": 0.39777474234409477
+      },
+      "HistGradientBoosting": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_fin": "2025-04-09T16:25:10+00:00",
+            "validacion_inicio": "2025-04-09T16:38:20+00:00",
+            "validacion_fin": "2025-04-14T11:12:40+00:00",
+            "train_ajuste": 6636,
+            "validacion": 40693,
+            "positivos": 287,
+            "average_precision": 0.5462517182719555
+          },
+          {
+            "fold": 2,
+            "train_fin": "2025-04-14T11:02:40+00:00",
+            "validacion_inicio": "2025-04-14T11:15:50+00:00",
+            "validacion_fin": "2025-04-19T05:50:10+00:00",
+            "train_ajuste": 12663,
+            "validacion": 40681,
+            "positivos": 172,
+            "average_precision": 0.6243861283123304
+          },
+          {
+            "fold": 3,
+            "train_fin": "2025-04-19T05:40:10+00:00",
+            "validacion_inicio": "2025-04-19T05:53:20+00:00",
+            "validacion_fin": "2025-04-24T00:27:40+00:00",
+            "train_ajuste": 16275,
+            "validacion": 40714,
+            "positivos": 173,
+            "average_precision": 0.6714986761297952
+          }
+        ],
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.9477687354487827,
+          "TN": 121411,
+          "FP": 45,
+          "FN": 286,
+          "TP": 346,
+          "precision": 0.8849104859335039,
+          "recall": 0.5474683544303798,
+          "f1": 0.6764418377321603,
+          "average_precision": 0.600976571027414,
+          "ventanas_falsa_alarma_por_hora": 0.132691173579713
+        },
+        "ap_estado_actual_libre": 0.14535094769669724,
+        "criterio_seleccion": 0.3731637593620556
       }
     }
   },
@@ -238,7 +624,7 @@
       "salto_voltaje": {
         "ventanas": 41335,
         "positivas": 0,
-        "umbral": 0.5921001785727585,
+        "umbral": 0.6618499998469567,
         "TN": 41335,
         "FP": 0,
         "FN": 0,
@@ -248,6 +634,20 @@
         "f1": null,
         "average_precision": null,
         "ventanas_falsa_alarma_por_hora": 0.0,
+        "baseline_persistencia": {
+          "ventanas": 41335,
+          "positivas": 0,
+          "umbral": 0.5,
+          "TN": 41335,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "average_precision": null,
+          "ventanas_falsa_alarma_por_hora": 0.0
+        },
         "eventos_evaluables": 0,
         "anticipados": 0,
         "recall_eventos": null,
@@ -257,275 +657,1782 @@
       "bloqueo_prolongado": {
         "ventanas": 41335,
         "positivas": 0,
-        "umbral": 0.641494990202871,
-        "TN": 41322,
-        "FP": 13,
+        "umbral": 0.693953747211925,
+        "TN": 41335,
+        "FP": 0,
         "FN": 0,
         "TP": 0,
-        "precision": 0.0,
+        "precision": null,
         "recall": null,
         "f1": null,
         "average_precision": null,
-        "ventanas_falsa_alarma_por_hora": 0.11322124107898875,
+        "ventanas_falsa_alarma_por_hora": 0.0,
+        "baseline_persistencia": {
+          "ventanas": 41335,
+          "positivas": 0,
+          "umbral": 0.5,
+          "TN": 41335,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "average_precision": null,
+          "ventanas_falsa_alarma_por_hora": 0.0
+        },
         "eventos_evaluables": 0,
         "anticipados": 0,
         "recall_eventos": null,
         "anticipacion_media_segundos": null,
         "detalle": []
+      },
+      "estado_ocupacion": {
+        "ventanas": 41335,
+        "positivas": 0,
+        "umbral": 0.6604917643675179,
+        "TN": 41335,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "average_precision": null,
+        "ventanas_falsa_alarma_por_hora": 0.0,
+        "baseline_persistencia": {
+          "ventanas": 41335,
+          "positivas": 0,
+          "umbral": 0.5,
+          "TN": 41335,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "average_precision": null,
+          "ventanas_falsa_alarma_por_hora": 0.0
+        },
+        "transiciones": {
+          "entradas": {
+            "evaluables": 0,
+            "anticipadas": 0,
+            "recall": null,
+            "anticipacion_media_segundos": null
+          },
+          "salidas": {
+            "evaluables": 0,
+            "anticipadas": 0,
+            "recall": null,
+            "anticipacion_media_segundos": null
+          },
+          "detalle": []
+        },
+        "transiciones_persistencia": {
+          "entradas": {
+            "evaluables": 0,
+            "anticipadas": 0,
+            "recall": null,
+            "anticipacion_media_segundos": null
+          },
+          "salidas": {
+            "evaluables": 0,
+            "anticipadas": 0,
+            "recall": null,
+            "anticipacion_media_segundos": null
+          },
+          "detalle": []
+        }
       }
     },
     "semisintetico": {
       "salto_voltaje": {
         "ventanas": 41335,
-        "positivas": 90,
-        "umbral": 0.5921001785727585,
-        "TN": 41245,
-        "FP": 0,
-        "FN": 90,
-        "TP": 0,
-        "precision": null,
-        "recall": 0.0,
-        "f1": 0.0,
-        "average_precision": 0.06493979091508055,
-        "ventanas_falsa_alarma_por_hora": 0.0,
-        "eventos_evaluables": 15,
-        "anticipados": 0,
-        "recall_eventos": 0.0,
-        "anticipacion_media_segundos": null,
+        "positivas": 259,
+        "umbral": 0.6618499998469567,
+        "TN": 41010,
+        "FP": 66,
+        "FN": 141,
+        "TP": 118,
+        "precision": 0.6413043478260869,
+        "recall": 0.4555984555984556,
+        "f1": 0.5327313769751693,
+        "average_precision": 0.611700494380588,
+        "ventanas_falsa_alarma_por_hora": 0.574815531631789,
+        "baseline_persistencia": {
+          "ventanas": 41335,
+          "positivas": 259,
+          "umbral": 0.5,
+          "TN": 40959,
+          "FP": 117,
+          "FN": 234,
+          "TP": 25,
+          "precision": 0.176056338028169,
+          "recall": 0.09652509652509653,
+          "f1": 0.12468827930174564,
+          "average_precision": 0.02265491707597347,
+          "ventanas_falsa_alarma_por_hora": 1.0189911697108989
+        },
+        "eventos_evaluables": 135,
+        "anticipados": 88,
+        "recall_eventos": 0.6518518518518519,
+        "anticipacion_media_segundos": 44.192362477272724,
         "detalle": [
           {
-            "inicio": "2025-04-24T08:01:57.030000+00:00",
+            "inicio": "2025-04-24T04:55:42.198000+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "deriva",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T05:38:32.916564650+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T05:38:32.932864940+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T05:38:33.593026688+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T05:38:33.610345746+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T05:38:54.224100074+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 14.2241
+          },
+          {
+            "inicio": "2025-04-24T05:38:54.241419132+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 14.241419
+          },
+          {
+            "inicio": "2025-04-24T05:40:53.616593449+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.616593
+          },
+          {
+            "inicio": "2025-04-24T05:40:53.616593449+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.616593
+          },
+          {
+            "inicio": "2025-04-24T05:40:53.634931275+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.634931
+          },
+          {
+            "inicio": "2025-04-24T05:40:53.634931275+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.634931
+          },
+          {
+            "inicio": "2025-04-24T06:17:22.392000+00:00",
             "tipo": "salto_voltaje",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-25T07:23:17.179000+00:00",
+            "inicio": "2025-04-24T11:30:06.911455441+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T11:30:06.927557572+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T11:30:07.579693904+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T11:30:07.596802419+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-24T11:30:27.959960645+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 17.95996
+          },
+          {
+            "inicio": "2025-04-24T11:30:27.977069160+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 17.977069
+          },
+          {
+            "inicio": "2025-04-24T11:32:25.901030229+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.90103
+          },
+          {
+            "inicio": "2025-04-24T11:32:25.901030229+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.90103
+          },
+          {
+            "inicio": "2025-04-24T11:32:25.919145127+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.919145
+          },
+          {
+            "inicio": "2025-04-24T11:32:25.919145127+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.919145
+          },
+          {
+            "inicio": "2025-04-24T22:33:25.681000+00:00",
             "tipo": "salto_voltaje",
             "patron": "deriva",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-25T08:53:55.198000+00:00",
+            "inicio": "2025-04-24T22:46:22.540000+00:00",
             "tipo": "salto_voltaje",
             "patron": "inestabilidad",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-26T02:38:36.970000+00:00",
-            "tipo": "salto_voltaje",
-            "patron": "inestabilidad",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-26T05:57:48.678000+00:00",
+            "inicio": "2025-04-25T00:56:50.898000+00:00",
             "tipo": "salto_voltaje",
             "patron": "deriva",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-26T07:25:27.421000+00:00",
+            "inicio": "2025-04-25T10:18:35.259118512+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-25T10:18:35.275281598+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-25T10:18:35.929886608+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-25T10:18:35.947059888+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-25T10:18:56.387303354+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 16.387303
+          },
+          {
+            "inicio": "2025-04-25T10:18:56.404476634+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 16.404476
+          },
+          {
+            "inicio": "2025-04-25T10:20:54.774841784+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 54.774841
+          },
+          {
+            "inicio": "2025-04-25T10:20:54.774841784+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 54.774841
+          },
+          {
+            "inicio": "2025-04-25T10:20:54.793025257+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 54.793025
+          },
+          {
+            "inicio": "2025-04-25T10:20:54.793025257+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 54.793025
+          },
+          {
+            "inicio": "2025-04-25T14:12:37.606759991+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 57.606759
+          },
+          {
+            "inicio": "2025-04-25T14:12:37.622684959+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 57.622684
+          },
+          {
+            "inicio": "2025-04-25T14:12:38.267646161+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.267646
+          },
+          {
+            "inicio": "2025-04-25T14:12:38.284566440+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.284566
+          },
+          {
+            "inicio": "2025-04-25T14:12:58.423679030+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.423679
+          },
+          {
+            "inicio": "2025-04-25T14:12:58.440599308+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.440599
+          },
+          {
+            "inicio": "2025-04-25T14:14:55.067102069+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.067102
+          },
+          {
+            "inicio": "2025-04-25T14:14:55.067102069+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.067102
+          },
+          {
+            "inicio": "2025-04-25T14:14:55.085017658+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.085017
+          },
+          {
+            "inicio": "2025-04-25T14:14:55.085017658+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 55.085017
+          },
+          {
+            "inicio": "2025-04-25T15:37:17.377000+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "inestabilidad",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-25T22:24:38.564000+00:00",
             "tipo": "salto_voltaje",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-26T21:24:04.042000+00:00",
-            "tipo": "salto_voltaje",
-            "patron": "deriva",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-27T00:53:13.318000+00:00",
+            "inicio": "2025-04-26T04:47:05.827000+00:00",
             "tipo": "salto_voltaje",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-27T02:04:55.927000+00:00",
+            "inicio": "2025-04-26T05:19:56.478057869+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-26T05:19:56.493693219+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-26T05:19:57.126924927+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-26T05:19:57.143537487+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-26T05:20:16.916392989+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 16.916392
+          },
+          {
+            "inicio": "2025-04-26T05:20:16.933005549+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 16.933005
+          },
+          {
+            "inicio": "2025-04-26T05:22:11.438497112+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 51.438497
+          },
+          {
+            "inicio": "2025-04-26T05:22:11.438497112+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 51.438497
+          },
+          {
+            "inicio": "2025-04-26T05:22:11.456086882+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 51.456086
+          },
+          {
+            "inicio": "2025-04-26T05:22:11.456086882+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 51.456086
+          },
+          {
+            "inicio": "2025-04-26T16:03:21.819000+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "inestabilidad",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-26T16:19:17.955000+00:00",
             "tipo": "salto_voltaje",
             "patron": "deriva",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "anticipado": true,
+            "anticipacion_segundos": 27.955
           },
           {
-            "inicio": "2025-04-27T04:14:24.526000+00:00",
+            "inicio": "2025-04-27T01:05:09.673790694+00:00",
             "tipo": "salto_voltaje",
-            "patron": "inestabilidad",
+            "patron": "no_identificado",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-27T06:41:48.761000+00:00",
+            "inicio": "2025-04-27T01:05:09.689595454+00:00",
             "tipo": "salto_voltaje",
-            "patron": "deriva",
+            "patron": "no_identificado",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-27T19:34:41.323000+00:00",
+            "inicio": "2025-04-27T01:05:10.329688232+00:00",
             "tipo": "salto_voltaje",
-            "patron": "inestabilidad",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 0.329688
           },
           {
-            "inicio": "2025-04-27T20:29:28.038000+00:00",
+            "inicio": "2025-04-27T01:05:10.346480790+00:00",
             "tipo": "salto_voltaje",
-            "patron": "inestabilidad",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 0.34648
+          },
+          {
+            "inicio": "2025-04-27T01:05:30.333575350+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 20.333575
+          },
+          {
+            "inicio": "2025-04-27T01:05:30.350367907+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 20.350367
+          },
+          {
+            "inicio": "2025-04-27T01:07:26.096527451+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 56.096527
+          },
+          {
+            "inicio": "2025-04-27T01:07:26.096527451+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 56.096527
+          },
+          {
+            "inicio": "2025-04-27T01:07:26.114307806+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 56.114307
+          },
+          {
+            "inicio": "2025-04-27T01:07:26.114307806+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 56.114307
+          },
+          {
+            "inicio": "2025-04-27T02:16:51.495261421+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-27T22:41:55.913000+00:00",
+            "inicio": "2025-04-27T02:16:51.510855326+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T02:16:52.142408488+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T02:16:52.158977012+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T02:17:11.879419409+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 11.879419
+          },
+          {
+            "inicio": "2025-04-27T02:17:11.895987933+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 11.895987
+          },
+          {
+            "inicio": "2025-04-27T02:19:06.097952857+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 46.097952
+          },
+          {
+            "inicio": "2025-04-27T02:19:06.097952857+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 46.097952
+          },
+          {
+            "inicio": "2025-04-27T02:19:06.115496+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 46.115496
+          },
+          {
+            "inicio": "2025-04-27T02:19:06.115496+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 46.115496
+          },
+          {
+            "inicio": "2025-04-27T05:09:11.241000+00:00",
             "tipo": "salto_voltaje",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-28T06:06:08.184000+00:00",
+            "inicio": "2025-04-27T08:12:25.989525297+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:12:26.005313386+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:12:26.644730986+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:12:26.661505831+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:12:46.627517735+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 16.627517
+          },
+          {
+            "inicio": "2025-04-27T08:12:46.644292579+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 16.644292
+          },
+          {
+            "inicio": "2025-04-27T08:14:42.268361517+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 52.268361
+          },
+          {
+            "inicio": "2025-04-27T08:14:42.268361517+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 52.268361
+          },
+          {
+            "inicio": "2025-04-27T08:14:42.286123117+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 52.286123
+          },
+          {
+            "inicio": "2025-04-27T08:14:42.286123117+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 52.286123
+          },
+          {
+            "inicio": "2025-04-27T08:49:18.561608031+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:49:18.577800432+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:49:19.233592697+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:49:19.250797123+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-27T08:49:39.728112987+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 19.728112
+          },
+          {
+            "inicio": "2025-04-27T08:49:39.745317413+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 19.745317
+          },
+          {
+            "inicio": "2025-04-27T08:51:38.330370471+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.33037
+          },
+          {
+            "inicio": "2025-04-27T08:51:38.330370471+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.33037
+          },
+          {
+            "inicio": "2025-04-27T08:51:38.348586922+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.348586
+          },
+          {
+            "inicio": "2025-04-27T08:51:38.348586922+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.348586
+          },
+          {
+            "inicio": "2025-04-27T15:42:38.456987084+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.456987
+          },
+          {
+            "inicio": "2025-04-27T15:42:38.473215732+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.473215
+          },
+          {
+            "inicio": "2025-04-27T15:42:39.130475987+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 59.130475
+          },
+          {
+            "inicio": "2025-04-27T15:42:39.147718926+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 59.147718
+          },
+          {
+            "inicio": "2025-04-27T15:42:59.670873239+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 59.670873
+          },
+          {
+            "inicio": "2025-04-27T15:42:59.688116178+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 59.688116
+          },
+          {
+            "inicio": "2025-04-27T15:44:58.538621755+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.538621
+          },
+          {
+            "inicio": "2025-04-27T15:44:58.538621755+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.538621
+          },
+          {
+            "inicio": "2025-04-27T15:44:58.556878984+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.556878
+          },
+          {
+            "inicio": "2025-04-27T15:44:58.556878984+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.556878
+          },
+          {
+            "inicio": "2025-04-27T19:40:38.461135282+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.461135
+          },
+          {
+            "inicio": "2025-04-27T19:40:38.476756998+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.476756
+          },
+          {
+            "inicio": "2025-04-27T19:40:39.109436522+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 49.109436
+          },
+          {
+            "inicio": "2025-04-27T19:40:39.126034596+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 49.126034
+          },
+          {
+            "inicio": "2025-04-27T19:40:58.881647995+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.881647
+          },
+          {
+            "inicio": "2025-04-27T19:40:58.898246069+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 58.898246
+          },
+          {
+            "inicio": "2025-04-27T19:42:53.303887841+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.303887
+          },
+          {
+            "inicio": "2025-04-27T19:42:53.303887841+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.303887
+          },
+          {
+            "inicio": "2025-04-27T19:42:53.321462272+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.321462
+          },
+          {
+            "inicio": "2025-04-27T19:42:53.321462272+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 53.321462
+          },
+          {
+            "inicio": "2025-04-27T23:24:45.526000+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "deriva",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-28T13:15:22.969345580+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-28T13:15:22.985049282+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-28T13:15:23.621049215+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-28T13:15:23.637734399+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-28T13:15:43.497028601+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 13.497028
+          },
+          {
+            "inicio": "2025-04-28T13:15:43.513713785+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 13.513713
+          },
+          {
+            "inicio": "2025-04-28T13:17:38.519775735+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.519775
+          },
+          {
+            "inicio": "2025-04-28T13:17:38.519775735+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.519775
+          },
+          {
+            "inicio": "2025-04-28T13:17:38.537442400+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.537442
+          },
+          {
+            "inicio": "2025-04-28T13:17:38.537442400+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "no_identificado",
+            "anticipado": true,
+            "anticipacion_segundos": 48.537442
+          },
+          {
+            "inicio": "2025-04-28T14:43:02.815000+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "inestabilidad",
+            "anticipado": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "inicio": "2025-04-28T16:47:32.627000+00:00",
+            "tipo": "salto_voltaje",
+            "patron": "inestabilidad",
+            "anticipado": true,
+            "anticipacion_segundos": 52.627
+          },
+          {
+            "inicio": "2025-04-28T17:08:27.535000+00:00",
             "tipo": "salto_voltaje",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           }
-        ]
+        ],
+        "inyectados": {
+          "eventos_evaluables": 15,
+          "anticipados": 2,
+          "recall_eventos": 0.13333333333333333,
+          "anticipacion_media_segundos": 40.291,
+          "detalle": [
+            {
+              "inicio": "2025-04-25T22:24:38.564000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-24T22:46:22.540000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "inestabilidad",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-24T22:33:25.681000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "deriva",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-24T04:55:42.198000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "deriva",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-25T15:37:17.377000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "inestabilidad",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-26T04:47:05.827000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-25T00:56:50.898000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "deriva",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-28T16:47:32.627000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "inestabilidad",
+              "anticipado": true,
+              "anticipacion_segundos": 52.627
+            },
+            {
+              "inicio": "2025-04-24T06:17:22.392000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-28T17:08:27.535000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-28T14:43:02.815000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "inestabilidad",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-27T23:24:45.526000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "deriva",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-27T05:09:11.241000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-26T16:03:21.819000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "inestabilidad",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-26T16:19:17.955000+00:00",
+              "tipo": "salto_voltaje",
+              "patron": "deriva",
+              "anticipado": true,
+              "anticipacion_segundos": 27.955
+            }
+          ]
+        }
       },
       "bloqueo_prolongado": {
         "ventanas": 41335,
         "positivas": 90,
-        "umbral": 0.641494990202871,
-        "TN": 41232,
-        "FP": 13,
-        "FN": 90,
-        "TP": 0,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "average_precision": 0.0020621281876365286,
-        "ventanas_falsa_alarma_por_hora": 0.11322124107898875,
+        "umbral": 0.693953747211925,
+        "TN": 41198,
+        "FP": 47,
+        "FN": 31,
+        "TP": 59,
+        "precision": 0.5566037735849056,
+        "recall": 0.6555555555555556,
+        "f1": 0.6020408163265306,
+        "average_precision": 0.44130022938506647,
+        "ventanas_falsa_alarma_por_hora": 0.40933833313172857,
+        "baseline_persistencia": {
+          "ventanas": 41335,
+          "positivas": 90,
+          "umbral": 0.5,
+          "TN": 40977,
+          "FP": 268,
+          "FN": 90,
+          "TP": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": 0.002177331559211322,
+          "ventanas_falsa_alarma_por_hora": 2.334099431474537
+        },
         "eventos_evaluables": 15,
-        "anticipados": 0,
-        "recall_eventos": 0.0,
-        "anticipacion_media_segundos": null,
+        "anticipados": 10,
+        "recall_eventos": 0.6666666666666666,
+        "anticipacion_media_segundos": 53.5038,
         "detalle": [
           {
-            "inicio": "2025-04-24T07:49:00.834000+00:00",
+            "inicio": "2025-04-24T06:45:16.293000+00:00",
+            "tipo": "bloqueo_prolongado",
+            "patron": "intermitencia",
+            "anticipado": true,
+            "anticipacion_segundos": 56.293
+          },
+          {
+            "inicio": "2025-04-24T15:43:05.196000+00:00",
+            "tipo": "bloqueo_prolongado",
+            "patron": "intermitencia",
+            "anticipado": true,
+            "anticipacion_segundos": 55.196
+          },
+          {
+            "inicio": "2025-04-24T22:53:21.513000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-24T13:13:42.091000+00:00",
+            "inicio": "2025-04-25T06:50:25.813000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "anticipado": true,
+            "anticipacion_segundos": 55.813
           },
           {
-            "inicio": "2025-04-25T01:26:44.315000+00:00",
-            "tipo": "bloqueo_prolongado",
-            "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-25T03:00:21.609000+00:00",
-            "tipo": "bloqueo_prolongado",
-            "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-25T16:16:08.616000+00:00",
+            "inicio": "2025-04-26T03:32:24.607000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-25T21:28:52.771000+00:00",
+            "inicio": "2025-04-26T13:57:52.237000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "anticipado": true,
+            "anticipacion_segundos": 52.237
           },
           {
-            "inicio": "2025-04-26T00:31:08.569000+00:00",
-            "tipo": "bloqueo_prolongado",
-            "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-26T03:38:23.158000+00:00",
+            "inicio": "2025-04-26T14:33:43.558000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-26T22:59:41.518000+00:00",
-            "tipo": "bloqueo_prolongado",
-            "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-27T00:19:22.195000+00:00",
-            "tipo": "bloqueo_prolongado",
-            "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
-          },
-          {
-            "inicio": "2025-04-27T10:38:51.954000+00:00",
+            "inicio": "2025-04-26T15:25:31.661000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-27T20:11:33.067000+00:00",
+            "inicio": "2025-04-26T20:17:20.873000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "anticipado": true,
+            "anticipacion_segundos": 50.873
           },
           {
-            "inicio": "2025-04-27T23:03:51.279000+00:00",
+            "inicio": "2025-04-27T02:57:43.108000+00:00",
+            "tipo": "bloqueo_prolongado",
+            "patron": "intermitencia",
+            "anticipado": true,
+            "anticipacion_segundos": 53.108
+          },
+          {
+            "inicio": "2025-04-27T06:22:53.367000+00:00",
+            "tipo": "bloqueo_prolongado",
+            "patron": "intermitencia",
+            "anticipado": true,
+            "anticipacion_segundos": 53.367
+          },
+          {
+            "inicio": "2025-04-27T20:00:35.059000+00:00",
+            "tipo": "bloqueo_prolongado",
+            "patron": "intermitencia",
+            "anticipado": true,
+            "anticipacion_segundos": 55.059
+          },
+          {
+            "inicio": "2025-04-27T22:00:06.738000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "repentino",
             "anticipado": false,
             "anticipacion_segundos": null
           },
           {
-            "inicio": "2025-04-28T16:22:39.332000+00:00",
+            "inicio": "2025-04-28T07:50:43.502000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "anticipado": true,
+            "anticipacion_segundos": 53.502
           },
           {
-            "inicio": "2025-04-28T19:11:58.250000+00:00",
+            "inicio": "2025-04-28T18:25:09.590000+00:00",
             "tipo": "bloqueo_prolongado",
             "patron": "intermitencia",
-            "anticipado": false,
-            "anticipacion_segundos": null
+            "anticipado": true,
+            "anticipacion_segundos": 49.59
           }
-        ]
+        ],
+        "inyectados": {
+          "eventos_evaluables": 15,
+          "anticipados": 10,
+          "recall_eventos": 0.6666666666666666,
+          "anticipacion_media_segundos": 53.50379999999999,
+          "detalle": [
+            {
+              "inicio": "2025-04-26T13:57:52.237000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 52.237
+            },
+            {
+              "inicio": "2025-04-24T22:53:21.513000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-27T22:00:06.738000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-26T14:33:43.558000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-24T15:43:05.196000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 55.196
+            },
+            {
+              "inicio": "2025-04-26T15:25:31.661000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-27T02:57:43.108000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 53.108
+            },
+            {
+              "inicio": "2025-04-25T06:50:25.813000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 55.813
+            },
+            {
+              "inicio": "2025-04-26T20:17:20.873000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 50.873
+            },
+            {
+              "inicio": "2025-04-27T20:00:35.059000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 55.059
+            },
+            {
+              "inicio": "2025-04-28T18:25:09.590000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 49.59
+            },
+            {
+              "inicio": "2025-04-27T06:22:53.367000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 53.367
+            },
+            {
+              "inicio": "2025-04-26T03:32:24.607000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "repentino",
+              "anticipado": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "inicio": "2025-04-28T07:50:43.502000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 53.502
+            },
+            {
+              "inicio": "2025-04-24T06:45:16.293000+00:00",
+              "tipo": "bloqueo_prolongado",
+              "patron": "intermitencia",
+              "anticipado": true,
+              "anticipacion_segundos": 56.293
+            }
+          ]
+        }
+      },
+      "estado_ocupacion": {
+        "ventanas": 40824,
+        "positivas": 166,
+        "umbral": 0.6604917643675179,
+        "TN": 40644,
+        "FP": 14,
+        "FN": 72,
+        "TP": 94,
+        "precision": 0.8703703703703703,
+        "recall": 0.5662650602409639,
+        "f1": 0.6861313868613139,
+        "average_precision": 0.8313886277920448,
+        "ventanas_falsa_alarma_por_hora": 0.12345679012345678,
+        "baseline_persistencia": {
+          "ventanas": 40824,
+          "positivas": 166,
+          "umbral": 0.5,
+          "TN": 40586,
+          "FP": 72,
+          "FN": 72,
+          "TP": 94,
+          "precision": 0.5662650602409639,
+          "recall": 0.5662650602409639,
+          "f1": 0.5662650602409639,
+          "average_precision": 0.3224197868800376,
+          "ventanas_falsa_alarma_por_hora": 0.6349206349206349
+        },
+        "transiciones": {
+          "entradas": {
+            "evaluables": 11,
+            "anticipadas": 0,
+            "recall": 0.0,
+            "anticipacion_media_segundos": null
+          },
+          "salidas": {
+            "evaluables": 12,
+            "anticipadas": 12,
+            "recall": 1.0,
+            "anticipacion_media_segundos": 43.662796333333326
+          },
+          "detalle": [
+            {
+              "momento": "2025-04-24T05:40:53.616593449+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 53.616593
+            },
+            {
+              "momento": "2025-04-24T11:30:06.911455441+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-24T11:32:25.901030229+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 25.90103
+            },
+            {
+              "momento": "2025-04-25T10:18:35.259118512+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-25T10:20:54.774841784+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 24.774841
+            },
+            {
+              "momento": "2025-04-25T14:12:37.606759991+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-25T14:14:55.067102069+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 55.067102
+            },
+            {
+              "momento": "2025-04-26T05:19:56.478057869+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-26T05:22:11.438497112+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 51.438497
+            },
+            {
+              "momento": "2025-04-27T01:05:09.673790694+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T01:07:26.096527451+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 46.096527
+            },
+            {
+              "momento": "2025-04-27T02:16:51.495261421+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T02:19:06.097952857+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 46.097952
+            },
+            {
+              "momento": "2025-04-27T08:12:25.989525297+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T08:14:42.268361517+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 52.268361
+            },
+            {
+              "momento": "2025-04-27T08:49:18.561608031+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T08:51:38.330370471+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 48.33037
+            },
+            {
+              "momento": "2025-04-27T15:42:38.456987084+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T15:44:58.538621755+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 38.538621
+            },
+            {
+              "momento": "2025-04-27T19:40:38.461135282+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T19:42:53.303887841+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 53.303887
+            },
+            {
+              "momento": "2025-04-28T13:15:22.969345580+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-28T13:17:38.519775735+00:00",
+              "estado": 1,
+              "anticipada": true,
+              "anticipacion_segundos": 28.519775
+            }
+          ]
+        },
+        "transiciones_persistencia": {
+          "entradas": {
+            "evaluables": 11,
+            "anticipadas": 0,
+            "recall": 0.0,
+            "anticipacion_media_segundos": null
+          },
+          "salidas": {
+            "evaluables": 12,
+            "anticipadas": 0,
+            "recall": 0.0,
+            "anticipacion_media_segundos": null
+          },
+          "detalle": [
+            {
+              "momento": "2025-04-24T05:40:53.616593449+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-24T11:30:06.911455441+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-24T11:32:25.901030229+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-25T10:18:35.259118512+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-25T10:20:54.774841784+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-25T14:12:37.606759991+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-25T14:14:55.067102069+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-26T05:19:56.478057869+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-26T05:22:11.438497112+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T01:05:09.673790694+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T01:07:26.096527451+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T02:16:51.495261421+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T02:19:06.097952857+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T08:12:25.989525297+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T08:14:42.268361517+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T08:49:18.561608031+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T08:51:38.330370471+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T15:42:38.456987084+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T15:44:58.538621755+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T19:40:38.461135282+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-27T19:42:53.303887841+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-28T13:15:22.969345580+00:00",
+              "estado": 0,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            },
+            {
+              "momento": "2025-04-28T13:17:38.519775735+00:00",
+              "estado": 1,
+              "anticipada": false,
+              "anticipacion_segundos": null
+            }
+          ]
+        }
       }
     }
   },
-  "muestreo": "Hasta 20 negativos por positivo exclusivamente al ajustar modelos."
+  "criterio": "AP OOF para incidencias; promedio AP OOF global y AP con estado actual libre para ocupación. Umbral F1 OOF (persistencia fijo 0.5).",
+  "seleccion": {
+    "salto_voltaje": "RandomForest",
+    "bloqueo_prolongado": "RandomForest",
+    "estado_ocupacion": "RandomForest"
+  }
 }

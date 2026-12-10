@@ -1,18 +1,65 @@
-Entrenamiento: (165030, 143) positivos {'salto_voltaje': 770, 'bloqueo_prolongado': 360}
-salto_voltaje RandomForest fold 1 0.3847470730574661
-salto_voltaje RandomForest fold 2 0.07784619136046676
-salto_voltaje RandomForest fold 3 0.2997946160752968
-salto_voltaje RegresionLogistica fold 1 0.306680571465923
-salto_voltaje RegresionLogistica fold 2 0.061807017450748916
-salto_voltaje RegresionLogistica fold 3 0.08434030804861258
-bloqueo_prolongado RandomForest fold 1 0.002568336774048766
-bloqueo_prolongado RandomForest fold 2 0.0030166379471962823
-bloqueo_prolongado RandomForest fold 3 0.03288769876661976
-bloqueo_prolongado RegresionLogistica fold 1 0.002548109408569678
-bloqueo_prolongado RegresionLogistica fold 2 0.0018695308425541314
-bloqueo_prolongado RegresionLogistica fold 3 0.0018584213117500497
-original salto_voltaje {'ventanas': 41335, 'positivas': 0, 'umbral': 0.5921001785727585, 'TN': 41335, 'FP': 0, 'FN': 0, 'TP': 0, 'precision': None, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.0, 'eventos_evaluables': 0, 'anticipados': 0, 'recall_eventos': None, 'anticipacion_media_segundos': None}
-original bloqueo_prolongado {'ventanas': 41335, 'positivas': 0, 'umbral': 0.641494990202871, 'TN': 41322, 'FP': 13, 'FN': 0, 'TP': 0, 'precision': 0.0, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.11322124107898875, 'eventos_evaluables': 0, 'anticipados': 0, 'recall_eventos': None, 'anticipacion_media_segundos': None}
-semisintetico salto_voltaje {'ventanas': 41335, 'positivas': 90, 'umbral': 0.5921001785727585, 'TN': 41245, 'FP': 0, 'FN': 90, 'TP': 0, 'precision': None, 'recall': 0.0, 'f1': 0.0, 'average_precision': 0.06493979091508055, 'ventanas_falsa_alarma_por_hora': 0.0, 'eventos_evaluables': 15, 'anticipados': 0, 'recall_eventos': 0.0, 'anticipacion_media_segundos': None}
-semisintetico bloqueo_prolongado {'ventanas': 41335, 'positivas': 90, 'umbral': 0.641494990202871, 'TN': 41232, 'FP': 13, 'FN': 90, 'TP': 0, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'average_precision': 0.0020621281876365286, 'ventanas_falsa_alarma_por_hora': 0.11322124107898875, 'eventos_evaluables': 15, 'anticipados': 0, 'recall_eventos': 0.0, 'anticipacion_media_segundos': None}
-Entrenamiento y evaluación terminados.
+Train (165030, 158) {'salto_voltaje': 1631.0, 'bloqueo_prolongado': 360.0, 'estado_ocupacion': 948.0}
+salto_voltaje Persistencia 1 0.11622458064152977
+salto_voltaje Persistencia 2 0.20141831104887903
+salto_voltaje Persistencia 3 0.24601126618670816
+salto_voltaje RegresionLogistica 1 0.41661529810620634
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 400 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=400).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+salto_voltaje RegresionLogistica 2 0.3755469865002568
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 400 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=400).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+salto_voltaje RegresionLogistica 3 0.373768756159227
+salto_voltaje RandomForest 1 0.5497657042152921
+salto_voltaje RandomForest 2 0.5900775451185328
+salto_voltaje RandomForest 3 0.6719268184338975
+salto_voltaje HistGradientBoosting 1 0.5312222307971358
+salto_voltaje HistGradientBoosting 2 0.5907343696771775
+salto_voltaje HistGradientBoosting 3 0.6298069484280522
+Seleccionado salto_voltaje RandomForest 0.6618499998469567
+bloqueo_prolongado Persistencia 1 0.002181976871045167
+bloqueo_prolongado Persistencia 2 0.002181976871045167
+bloqueo_prolongado Persistencia 3 0.002181976871045167
+bloqueo_prolongado RegresionLogistica 1 0.1079246005263002
+bloqueo_prolongado RegresionLogistica 2 0.15000910406067827
+bloqueo_prolongado RegresionLogistica 3 0.1759368183107579
+bloqueo_prolongado RandomForest 1 0.36151308056817133
+bloqueo_prolongado RandomForest 2 0.43943100428404214
+bloqueo_prolongado RandomForest 3 0.5124835620472524
+bloqueo_prolongado HistGradientBoosting 1 0.49525771770788984
+bloqueo_prolongado HistGradientBoosting 2 0.46843405198132015
+bloqueo_prolongado HistGradientBoosting 3 0.44102587482507466
+Seleccionado bloqueo_prolongado RandomForest 0.693953747211925
+estado_ocupacion Persistencia 1 0.3415350286959866
+estado_ocupacion Persistencia 2 0.3005923164346577
+estado_ocupacion Persistencia 3 0.22147848284906166
+estado_ocupacion RegresionLogistica 1 0.44758548072525417
+estado_ocupacion RegresionLogistica 2 0.3829140965826976
+estado_ocupacion RegresionLogistica 3 0.4031812889128315
+estado_ocupacion RandomForest 1 0.587975449361551
+estado_ocupacion RandomForest 2 0.57918802716191
+estado_ocupacion RandomForest 3 0.7076683524266755
+estado_ocupacion HistGradientBoosting 1 0.5462517182719555
+estado_ocupacion HistGradientBoosting 2 0.6243861283123304
+estado_ocupacion HistGradientBoosting 3 0.6714986761297952
+Seleccionado estado_ocupacion RandomForest 0.6604917643675179
+original salto_voltaje {'ventanas': 41335, 'positivas': 0, 'umbral': 0.6618499998469567, 'TN': 41335, 'FP': 0, 'FN': 0, 'TP': 0, 'precision': None, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.0, 'eventos_evaluables': 0, 'anticipados': 0, 'recall_eventos': None, 'anticipacion_media_segundos': None}
+original bloqueo_prolongado {'ventanas': 41335, 'positivas': 0, 'umbral': 0.693953747211925, 'TN': 41335, 'FP': 0, 'FN': 0, 'TP': 0, 'precision': None, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.0, 'eventos_evaluables': 0, 'anticipados': 0, 'recall_eventos': None, 'anticipacion_media_segundos': None}
+original estado_ocupacion {'ventanas': 41335, 'positivas': 0, 'umbral': 0.6604917643675179, 'TN': 41335, 'FP': 0, 'FN': 0, 'TP': 0, 'precision': None, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.0}
+semisintetico salto_voltaje {'ventanas': 41335, 'positivas': 259, 'umbral': 0.6618499998469567, 'TN': 41010, 'FP': 66, 'FN': 141, 'TP': 118, 'precision': 0.6413043478260869, 'recall': 0.4555984555984556, 'f1': 0.5327313769751693, 'average_precision': 0.611700494380588, 'ventanas_falsa_alarma_por_hora': 0.574815531631789, 'eventos_evaluables': 135, 'anticipados': 88, 'recall_eventos': 0.6518518518518519, 'anticipacion_media_segundos': 44.192362477272724}
+semisintetico bloqueo_prolongado {'ventanas': 41335, 'positivas': 90, 'umbral': 0.693953747211925, 'TN': 41198, 'FP': 47, 'FN': 31, 'TP': 59, 'precision': 0.5566037735849056, 'recall': 0.6555555555555556, 'f1': 0.6020408163265306, 'average_precision': 0.44130022938506647, 'ventanas_falsa_alarma_por_hora': 0.40933833313172857, 'eventos_evaluables': 15, 'anticipados': 10, 'recall_eventos': 0.6666666666666666, 'anticipacion_media_segundos': 53.5038}
+semisintetico estado_ocupacion {'ventanas': 40824, 'positivas': 166, 'umbral': 0.6604917643675179, 'TN': 40644, 'FP': 14, 'FN': 72, 'TP': 94, 'precision': 0.8703703703703703, 'recall': 0.5662650602409639, 'f1': 0.6861313868613139, 'average_precision': 0.8313886277920448, 'ventanas_falsa_alarma_por_hora': 0.12345679012345678}
+Finalizado

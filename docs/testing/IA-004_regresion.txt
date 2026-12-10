@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/IS-P2-G05_V2
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 85 items
+
+tests/test_dataset_real.py::test_ttc4_real_conservacion PASSED           [  1%]
+tests/test_dispositivo.py::test_registrar_y_consultar PASSED             [  2%]
+tests/test_dispositivo.py::test_copia_independiente PASSED               [  3%]
+tests/test_dispositivo.py::test_reimportacion_idempotente PASSED         [  4%]
+tests/test_dispositivo.py::test_rechaza_otro_dispositivo PASSED          [  5%]
+tests/test_dispositivo.py::test_seleccion_invalida[tiempo0] PASSED       [  7%]
+tests/test_dispositivo.py::test_seleccion_invalida[tiempo1] PASSED       [  8%]
+tests/test_dispositivo.py::test_seleccion_invalida[sin fecha] PASSED     [  9%]
+tests/test_dispositivo.py::test_seleccion_invalida[2025-04-04] PASSED    [ 10%]
+tests/test_dispositivo.py::test_registro_de_resultados_sin_ml PASSED     [ 11%]
+tests/test_dispositivo.py::test_resultados_invalidos_no_modifican PASSED [ 12%]
+tests/test_lector_csv.py::test_lectura_y_asociacion PASSED               [ 14%]
+tests/test_lector_csv.py::test_fechas_con_y_sin_fracciones PASSED        [ 15%]
+tests/test_lector_csv.py::test_offset_equivalente PASSED                 [ 16%]
+tests/test_lector_csv.py::test_dos_canales_en_un_instante PASSED         [ 17%]
+tests/test_lector_csv.py::test_no_cruza_circuitos PASSED                 [ 18%]
+tests/test_lector_csv.py::test_mediciones_incompletas PASSED             [ 20%]
+tests/test_lector_csv.py::test_archivo_con_un_solo_tipo[fila0] PASSED    [ 21%]
+tests/test_lector_csv.py::test_archivo_con_un_solo_tipo[fila1] PASSED    [ 22%]
+tests/test_lector_csv.py::test_registros_invalidos[0-desconocido-Tipo de medici\xf3n] PASSED [ 23%]
+tests/test_lector_csv.py::test_registros_invalidos[1-sin fecha-ISO 8601] PASSED [ 24%]
+tests/test_lector_csv.py::test_registros_invalidos[1-2025-04-04T22:00:00-ISO 8601] PASSED [ 25%]
+tests/test_lector_csv.py::test_registros_invalidos[1-2025-02-31T22:00:00Z-inv\xe1lida] PASSED [ 27%]
+tests/test_lector_csv.py::test_registros_invalidos[2-a-Canal incompatible] PASSED [ 28%]
+tests/test_lector_csv.py::test_registros_invalidos[3--campos vac\xedos] PASSED [ 29%]
+tests/test_lector_csv.py::test_registros_invalidos[5-texto-n\xfameros finitos] PASSED [ 30%]
+tests/test_lector_csv.py::test_registros_invalidos[5-inf-n\xfameros finitos] PASSED [ 31%]
+tests/test_lector_csv.py::test_registros_invalidos[5-2-0 o 1] PASSED     [ 32%]
+tests/test_lector_csv.py::test_registros_invalidos[5--campos vac\xedos] PASSED [ 34%]
+tests/test_lector_csv.py::test_columnas_faltantes PASSED                 [ 35%]
+tests/test_lector_csv.py::test_columnas_extra PASSED                     [ 36%]
+tests/test_lector_csv.py::test_fila_con_campo_extra PASSED               [ 37%]
+tests/test_lector_csv.py::test_csv_vacio PASSED                          [ 38%]
+tests/test_lector_csv.py::test_archivo_inexistente PASSED                [ 40%]
+tests/test_lector_csv.py::test_duplicados PASSED                         [ 41%]
+tests/test_lector_csv.py::test_nombre_inconsistente PASSED               [ 42%]
+tests/test_lector_csv.py::test_orden_y_flujo_de_bytes PASSED             [ 43%]
+tests/test_lector_csv.py::test_identificadores_con_ceros PASSED          [ 44%]
+tests/test_ml_metodologia.py::test_etiqueta_no_usa_incidente_actual_como_futuro PASSED [ 45%]
+tests/test_ml_metodologia.py::test_particion_temporal_y_original_intacto PASSED [ 47%]
+tests/test_ml_metodologia.py::test_semisintetico_particiones_independientes PASSED [ 48%]
+tests/test_servicio_mediciones.py::test_importacion_e_identificacion PASSED [ 49%]
+tests/test_servicio_mediciones.py::test_contexto_explicito PASSED        [ 50%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto0] PASSED [ 51%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto1] PASSED [ 52%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto2] PASSED [ 54%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto3] PASSED [ 55%]
+tests/test_servicio_mediciones.py::test_contexto_invalido[contexto4] PASSED [ 56%]
+tests/test_servicio_mediciones.py::test_importa_varios_dispositivos PASSED [ 57%]
+tests/test_servicio_mediciones.py::test_importaciones_disjuntas PASSED   [ 58%]
+tests/test_servicio_mediciones.py::test_conflicto_importacion_atomica PASSED [ 60%]
+tests/test_servicio_mediciones.py::test_contexto_contradictorio PASSED   [ 61%]
+tests/test_v1_integracion.py::test_limites_salto[1.0-1.499-False] PASSED [ 62%]
+tests/test_v1_integracion.py::test_limites_salto[1.0-1.5-True] PASSED    [ 63%]
+tests/test_v1_integracion.py::test_limites_salto[1.8-1.3-True] PASSED    [ 64%]
+tests/test_v1_integracion.py::test_limites_salto[1.8-1.299-True] PASSED  [ 65%]
+tests/test_v1_integracion.py::test_limites_bloqueo[119.999-False] PASSED [ 67%]
+tests/test_v1_integracion.py::test_limites_bloqueo[120-False] PASSED     [ 68%]
+tests/test_v1_integracion.py::test_limites_bloqueo[120.001-True] PASSED  [ 69%]
+tests/test_v1_integracion.py::test_eventos_por_regla PASSED              [ 70%]
+tests/test_v1_integracion.py::test_deteccion_sin_mezclar_canales PASSED  [ 71%]
+tests/test_v1_integracion.py::test_suscripcion_filtrada PASSED           [ 72%]
+tests/test_v1_integracion.py::test_publicaciones_idempotentes PASSED     [ 74%]
+tests/test_v1_integracion.py::test_suscripcion_invalida[desconocido] PASSED [ 75%]
+tests/test_v1_integracion.py::test_suscripcion_invalida[] PASSED         [ 76%]
+tests/test_v1_integracion.py::test_secuencia_real PASSED                 [ 77%]
+tests/test_v1_integracion.py::test_grafica_por_minuto PASSED             [ 78%]
+tests/test_v1_integracion.py::test_causalidad_caracteristicas PASSED     [ 80%]
+tests/test_v1_integracion.py::test_api_flujo PASSED                      [ 81%]
+tests/test_v1_integracion.py::test_api_errores[/dispositivos/99/grafica] PASSED [ 82%]
+tests/test_v1_integracion.py::test_api_errores[/gestores/g/suscripciones/no_existe] PASSED [ 83%]
+tests/test_v1_integracion.py::test_api_csv_invalido PASSED               [ 84%]
+tests/test_v1_integracion.py::test_api_intervalo_invalido PASSED         [ 85%]
+tests/test_v1_integracion.py::test_prediccion_en_instante_coherente_con_grafica PASSED [ 87%]
+tests/test_v1_integracion.py::test_interfaz_disponible SKIPPED (Stre...) [ 88%]
+tests/test_v2.py::test_ultima_emision_no_futura_ni_obsoleta PASSED       [ 89%]
+tests/test_v2.py::test_estado_predicho_y_fecha_objetivo PASSED           [ 90%]
+tests/test_v2.py::test_estado_desconocido_sin_medicion_futura PASSED     [ 91%]
+tests/test_v2.py::test_estado_no_emite_durante_ausencia_prolongada PASSED [ 92%]
+tests/test_v2.py::test_causalidad_rafagas_y_normalizacion PASSED         [ 94%]
+tests/test_v2.py::test_donantes_anteriores_y_separados PASSED            [ 95%]
+tests/test_v2.py::test_modelo_tres_objetivos_y_cv_temporal PASSED        [ 96%]
+tests/test_v2.py::test_firmas_originales PASSED                          [ 97%]
+tests/test_v2.py::test_grafica_plotly_estado_emision PASSED              [ 98%]
+tests/test_v2.py::test_uml_redisenado_corresponde_a_codigo PASSED        [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------
+src/__init__.py                          0      0      0      0   100%
+src/acceso_datos/__init__.py             0      0      0      0   100%
+src/acceso_datos/lectorCSV.py           52      0     22      0   100%
+src/cliente/__init__.py                  0      0      0      0   100%
+src/cliente/vistaWeb.py                 80     37     24      3    46%   14-16, 19-21, 25-27, 30, 33-35, 42-66, 70->81, 79
+src/servidor/__init__.py                 0      0      0      0   100%
+src/servidor/_serializar.py             10      0     12      2    91%   9->exit, 10->exit
+src/servidor/_series.py                147      8     56      9    90%   19, 28, 42->41, 95, 97, 101->exit, 104->exit, 167->exit, 174-177, 180->exit
+src/servidor/aPIREST.py                 20      0      0      0   100%
+src/servidor/app.py                     42      2      6      2    92%   18, 22->exit, 33, 35->exit
+src/servidor/canalIncidencias.py        18      0      6      2    92%   10->exit, 15->exit
+src/servidor/dispositivo.py            110     10     56     10    88%   13, 66, 69, 72, 74, 79, 81, 87, 104, 116
+src/servidor/motorML.py                 55      2     28      5    92%   23, 27, 33->exit, 36->exit, 43->exit
+src/servidor/servicioAnalisis.py        19      0      4      1    96%   14->16
+src/servidor/servicioMediciones.py      67      0     36      2    98%   69->71, 78->76
+--------------------------------------------------------------------------------
+TOTAL                                  620     59    250     36    87%
+======================== 84 passed, 1 skipped in 9.22s =========================

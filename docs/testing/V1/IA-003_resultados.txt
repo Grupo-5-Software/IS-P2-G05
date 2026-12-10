@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 75 items
+
+../IA003_testing_V1/tests/test_dataset_real.py::test_ttc4_real_conservacion PASSED [  1%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_registrar_y_consultar PASSED [  2%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_copia_independiente PASSED [  4%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_reimportacion_idempotente PASSED [  5%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_rechaza_otro_dispositivo PASSED [  6%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_seleccion_invalida[tiempo0] PASSED [  8%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_seleccion_invalida[tiempo1] PASSED [  9%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_seleccion_invalida[sin fecha] PASSED [ 10%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_seleccion_invalida[2025-04-04] PASSED [ 12%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_registro_de_resultados_sin_ml PASSED [ 13%]
+../IA003_testing_V1/tests/test_dispositivo.py::test_resultados_invalidos_no_modifican PASSED [ 14%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_lectura_y_asociacion PASSED [ 16%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_fechas_con_y_sin_fracciones PASSED [ 17%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_offset_equivalente PASSED [ 18%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_dos_canales_en_un_instante PASSED [ 20%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_no_cruza_circuitos PASSED [ 21%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_mediciones_incompletas PASSED [ 22%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_archivo_con_un_solo_tipo[fila0] PASSED [ 24%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_archivo_con_un_solo_tipo[fila1] PASSED [ 25%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[0-desconocido-Tipo de medici\xf3n] PASSED [ 26%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[1-sin fecha-ISO 8601] PASSED [ 28%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[1-2025-04-04T22:00:00-ISO 8601] PASSED [ 29%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[1-2025-02-31T22:00:00Z-inv\xe1lida] PASSED [ 30%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[2-a-Canal incompatible] PASSED [ 32%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[3--campos vac\xedos] PASSED [ 33%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[5-texto-n\xfameros finitos] PASSED [ 34%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[5-inf-n\xfameros finitos] PASSED [ 36%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[5-2-0 o 1] PASSED [ 37%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_registros_invalidos[5--campos vac\xedos] PASSED [ 38%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_columnas_faltantes PASSED [ 40%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_columnas_extra PASSED [ 41%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_fila_con_campo_extra PASSED [ 42%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_csv_vacio PASSED      [ 44%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_archivo_inexistente PASSED [ 45%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_duplicados PASSED     [ 46%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_nombre_inconsistente PASSED [ 48%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_orden_y_flujo_de_bytes PASSED [ 49%]
+../IA003_testing_V1/tests/test_lector_csv.py::test_identificadores_con_ceros PASSED [ 50%]
+../IA003_testing_V1/tests/test_ml_metodologia.py::test_etiqueta_no_usa_incidente_actual_como_futuro PASSED [ 52%]
+../IA003_testing_V1/tests/test_ml_metodologia.py::test_particion_temporal_y_original_intacto PASSED [ 53%]
+../IA003_testing_V1/tests/test_ml_metodologia.py::test_semisintetico_particiones_independientes PASSED [ 54%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_importacion_e_identificacion PASSED [ 56%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_explicito PASSED [ 57%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_invalido[contexto0] PASSED [ 58%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_invalido[contexto1] PASSED [ 60%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_invalido[contexto2] PASSED [ 61%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_invalido[contexto3] PASSED [ 62%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_invalido[contexto4] PASSED [ 64%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_importa_varios_dispositivos PASSED [ 65%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_importaciones_disjuntas PASSED [ 66%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_conflicto_importacion_atomica PASSED [ 68%]
+../IA003_testing_V1/tests/test_servicio_mediciones.py::test_contexto_contradictorio PASSED [ 69%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_salto[1.0-1.499-False] PASSED [ 70%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_salto[1.0-1.5-True] PASSED [ 72%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_salto[1.8-1.3-True] PASSED [ 73%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_salto[1.8-1.299-True] PASSED [ 74%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_bloqueo[119.999-False] PASSED [ 76%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_bloqueo[120-False] PASSED [ 77%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_limites_bloqueo[120.001-True] PASSED [ 78%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_eventos_por_regla PASSED [ 80%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_deteccion_sin_mezclar_canales PASSED [ 81%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_suscripcion_filtrada PASSED [ 82%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_publicaciones_idempotentes PASSED [ 84%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_suscripcion_invalida[desconocido] PASSED [ 85%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_suscripcion_invalida[] PASSED [ 86%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_secuencia_real PASSED [ 88%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_grafica_por_minuto PASSED [ 89%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_causalidad_caracteristicas PASSED [ 90%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_api_flujo PASSED  [ 92%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_api_errores[/dispositivos/99/grafica] PASSED [ 93%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_api_errores[/gestores/g/suscripciones/no_existe] PASSED [ 94%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_api_csv_invalido PASSED [ 96%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_api_intervalo_invalido PASSED [ 97%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_prediccion_en_instante_coherente_con_grafica FAILED [ 98%]
+../IA003_testing_V1/tests/test_v1_integracion.py::test_interfaz_disponible SKIPPED [100%]
+
+=================================== FAILURES ===================================
+______________ test_prediccion_en_instante_coherente_con_grafica _______________
+../IA003_testing_V1/tests/test_v1_integracion.py:110: in test_prediccion_en_instante_coherente_con_grafica
+    assert len(a.consultarGráfica('7',t)['predichas'])==len(r['predichas'])
+E   AssertionError: assert 0 == 2
+E    +  where 0 = len([])
+E    +  and   2 = len([{'emitidaEn': Timestamp('2025-01-01 00:02:30+0000', tz='UTC'), 'hasta': Timestamp('2025-01-01 00:03:30+0000', tz='UTC'), 'horizonteSegundos': 60, 'id': '05732305c3ac388d14e8981c', ...}, {'emitidaEn': Timestamp('2025-01-01 00:02:30+0000', tz='UTC'), 'hasta': Timestamp('2025-01-01 00:03:30+0000', tz='UTC'), 'horizonteSegundos': 60, 'id': '78daf519d34424ab4c71534e', ...}])
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------
+src/__init__.py                          0      0      0      0   100%
+src/acceso_datos/__init__.py             0      0      0      0   100%
+src/acceso_datos/lectorCSV.py           52      0     22      0   100%
+src/cliente/__init__.py                  0      0      0      0   100%
+src/cliente/vistaWeb.py                 65     65     20      0     0%   1-79
+src/servidor/__init__.py                 0      0      0      0   100%
+src/servidor/_serializar.py             10      0     12      2    91%   9->exit, 10->exit
+src/servidor/_series.py                110      4     42      7    93%   16, 25, 39->38, 92, 94, 98->exit, 101->exit
+src/servidor/aPIREST.py                 20      0      0      0   100%
+src/servidor/app.py                     42      2      6      2    92%   18, 22->exit, 33, 35->exit
+src/servidor/canalIncidencias.py        18      0      6      2    92%   10->exit, 15->exit
+src/servidor/dispositivo.py            106     10     54     10    88%   13, 66, 69, 72, 74, 79, 81, 87, 104, 116
+src/servidor/motorML.py                 49      2     22      5    90%   23, 27, 33->exit, 36->exit, 43->exit
+src/servidor/servicioAnalisis.py        19      0      4      1    96%   14->16
+src/servidor/servicioMediciones.py      67      0     36      2    98%   69->71, 78->76
+--------------------------------------------------------------------------------
+TOTAL                                  558     83    224     31    83%
+=========================== short test summary info ============================
+FAILED ../IA003_testing_V1/tests/test_v1_integracion.py::test_prediccion_en_instante_coherente_con_grafica - AssertionError: assert 0 == 2
+ +  where 0 = len([])
+ +  and   2 = len([{'emitidaEn': Timestamp('2025-01-01 00:02:30+0000', tz='UTC'), 'hasta': Timestamp('2025-01-01 00:03:30+0000', tz='UTC'), 'horizonteSegundos': 60, 'id': '05732305c3ac388d14e8981c', ...}, {'emitidaEn': Timestamp('2025-01-01 00:02:30+0000', tz='UTC'), 'hasta': Timestamp('2025-01-01 00:03:30+0000', tz='UTC'), 'horizonteSegundos': 60, 'id': '78daf519d34424ab4c71534e', ...}])
+=================== 1 failed, 73 passed, 1 skipped in 7.60s ====================

@@ -1,0 +1,34 @@
+Entrenamiento: (165030, 143) positivos {'salto_voltaje': 770, 'bloqueo_prolongado': 360}
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:102: RuntimeWarning: overflow encountered in scalar add
+  'train_ventanas':len(tr),'train_muestreadas':len(elegidos),'validacion':len(va),'positivas_validacion':int(sum(yy[va])),
+salto_voltaje RandomForest fold 1 0.3847470730574661
+salto_voltaje RandomForest fold 2 0.07784619136046676
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:102: RuntimeWarning: overflow encountered in scalar add
+  'train_ventanas':len(tr),'train_muestreadas':len(elegidos),'validacion':len(va),'positivas_validacion':int(sum(yy[va])),
+salto_voltaje RandomForest fold 3 0.2997946160752968
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:54: RuntimeWarning: overflow encountered in scalar add
+  a=p>=u; tn,fp,fn,tp=confusion_matrix(y,a,labels=[0,1]).ravel(); positivos=int(sum(y))
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:102: RuntimeWarning: overflow encountered in scalar add
+  'train_ventanas':len(tr),'train_muestreadas':len(elegidos),'validacion':len(va),'positivas_validacion':int(sum(yy[va])),
+salto_voltaje RegresionLogistica fold 1 0.306680571465923
+salto_voltaje RegresionLogistica fold 2 0.061807017450748916
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:102: RuntimeWarning: overflow encountered in scalar add
+  'train_ventanas':len(tr),'train_muestreadas':len(elegidos),'validacion':len(va),'positivas_validacion':int(sum(yy[va])),
+salto_voltaje RegresionLogistica fold 3 0.08434030804861258
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:54: RuntimeWarning: overflow encountered in scalar add
+  a=p>=u; tn,fp,fn,tp=confusion_matrix(y,a,labels=[0,1]).ravel(); positivos=int(sum(y))
+bloqueo_prolongado RandomForest fold 1 0.002568336774048766
+bloqueo_prolongado RandomForest fold 2 0.0030166379471962823
+bloqueo_prolongado RandomForest fold 3 0.03288769876661976
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:54: RuntimeWarning: overflow encountered in scalar add
+  a=p>=u; tn,fp,fn,tp=confusion_matrix(y,a,labels=[0,1]).ravel(); positivos=int(sum(y))
+bloqueo_prolongado RegresionLogistica fold 1 0.002548109408569678
+bloqueo_prolongado RegresionLogistica fold 2 0.0018695308425541314
+bloqueo_prolongado RegresionLogistica fold 3 0.0018584213117500497
+/mnt/data/IS-P2-G05_V1/scripts/entrenar_modelos.py:54: RuntimeWarning: overflow encountered in scalar add
+  a=p>=u; tn,fp,fn,tp=confusion_matrix(y,a,labels=[0,1]).ravel(); positivos=int(sum(y))
+original salto_voltaje {'ventanas': 41335, 'positivas': 0, 'umbral': 0.5921001785727585, 'TN': 41335, 'FP': 0, 'FN': 0, 'TP': 0, 'precision': None, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.0, 'eventos_evaluables': 0, 'anticipados': 0, 'recall_eventos': None, 'anticipacion_media_segundos': None}
+original bloqueo_prolongado {'ventanas': 41335, 'positivas': 0, 'umbral': 0.641494990202871, 'TN': 41322, 'FP': 13, 'FN': 0, 'TP': 0, 'precision': 0.0, 'recall': None, 'f1': None, 'average_precision': None, 'ventanas_falsa_alarma_por_hora': 0.11322124107898875, 'eventos_evaluables': 0, 'anticipados': 0, 'recall_eventos': None, 'anticipacion_media_segundos': None}
+semisintetico salto_voltaje {'ventanas': 41335, 'positivas': 90, 'umbral': 0.5921001785727585, 'TN': 41245, 'FP': 0, 'FN': 90, 'TP': 0, 'precision': None, 'recall': 0.0, 'f1': 0.0, 'average_precision': 0.06493979091508055, 'ventanas_falsa_alarma_por_hora': 0.0, 'eventos_evaluables': 15, 'anticipados': 0, 'recall_eventos': 0.0, 'anticipacion_media_segundos': None}
+semisintetico bloqueo_prolongado {'ventanas': 41335, 'positivas': 90, 'umbral': 0.641494990202871, 'TN': 41232, 'FP': 13, 'FN': 90, 'TP': 0, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'average_precision': 0.0020621281876365286, 'ventanas_falsa_alarma_por_hora': 0.11322124107898875, 'eventos_evaluables': 15, 'anticipados': 0, 'recall_eventos': 0.0, 'anticipacion_media_segundos': None}
+Entrenamiento y evaluación terminados.

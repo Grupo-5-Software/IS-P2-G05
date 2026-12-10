@@ -1,0 +1,5 @@
+15 archivos Python de V1 idénticos al ZIP original.
+UML P1 y CSV original idénticos.
+ZIP V1 y ZIP IA-003 copiados byte a byte.
+a8a586529d80eaf60c2104974c1cb79aa7b5f32e32acba1dc2840fca37523da1  IS-P2-G05_V1.zip
+38b0625ef6ea98613e7a24bc83d68ce143fd40e0617a7e1872025cdd22dc65ce  IA003_testing_V1.zip

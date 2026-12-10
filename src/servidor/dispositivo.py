@@ -136,14 +136,23 @@ class Dispositivo:
                     destino.append(r)
 
     def consultarResultados(self, tiempo):
-        """Consulta por momento de detección y momento de emisión."""
+        """Incidencias por momento; predicciones por emisión o última rejilla causal.
+
+        Una consulta exacta t devuelve avisos de la rejilla en (t-10s,t].
+        No desplaza el instante de emisión ni devuelve predicciones futuras.
+        """
         limites = _limites(tiempo)
 
         def consultar(registros, campo):
             if not registros:
                 return []
             instantes = pd.Series([r[campo] for r in registros])
-            seleccion = _seleccionar(instantes, limites)
+            if campo == "emitidaEn" and limites[2]:
+                from ._series import PASO
+                t = limites[0]
+                seleccion = instantes.gt(t-pd.Timedelta(seconds=PASO)) & instantes.le(t)
+            else:
+                seleccion = _seleccionar(instantes, limites)
             return deepcopy([r for r, incluir in zip(registros, seleccion) if incluir])
 
         return {"detectadas": consultar(self.incidencias, "momento"),

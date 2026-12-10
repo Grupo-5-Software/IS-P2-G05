@@ -1,0 +1,17 @@
+/mnt/data/IS-P2-G05_V2/src/cliente/vistaWeb.py:51: FutureWarning:
+
+The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+
+/mnt/data/IS-P2-G05_V2/src/cliente/vistaWeb.py:51: FutureWarning:
+
+The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+
+/mnt/data/IS-P2-G05_V2/src/cliente/vistaWeb.py:51: FutureWarning:
+
+The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+
+/mnt/data/IS-P2-G05_V2/src/cliente/vistaWeb.py:51: FutureWarning:
+
+The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+
+docs/ml/demo_estado.html trazas: ['voltageReceiver1 / a', 'voltageReceiver2 / a', 'voltageReceiver1 / b', 'voltageReceiver2 / b', 'Estado observado (0/1)', 'Estado anticipado (al emitir)', 'salto_voltaje', 'Aviso salto_voltaje', 'bloqueo_prolongado', 'Aviso bloqueo_prolongado']

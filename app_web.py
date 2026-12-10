@@ -4,7 +4,7 @@ from src.cliente.vistaWeb import VistaWeb
 
 st.set_page_config(page_title='Incidencias ferroviarias G05',layout='wide')
 st.title('Gestión de incidencias ferroviarias')
-st.caption('V1 · demostración académica · predicciones entrenadas con datos semisintéticos, no validadas para operación ferroviaria')
+st.caption('V2 · demostración académica · predicciones entrenadas con datos semisintéticos, no validadas para operación ferroviaria')
 v=VistaWeb()
 with st.sidebar:
     st.header('Importación')
@@ -46,7 +46,9 @@ if 'grafica' in st.session_state: v.dibujarLineas(st.session_state.grafica)
 if 'resultado' in st.session_state:
     r=st.session_state.resultado
     st.subheader('Resultados del último análisis')
-    a,b=st.columns(2); a.metric('Incidencias detectadas',len(r['detectadas'])); b.metric('Avisos predictivos',len(r['predichas']))
-    st.dataframe(r['detectadas']); st.dataframe(r['predichas'])
+    estados=[p for p in r['predichas'] if p['tipo']=='estado_ocupacion']; avisos=[p for p in r['predichas'] if p['tipo']!='estado_ocupacion']
+    a,b,c=st.columns(3); a.metric('Incidencias detectadas',len(r['detectadas'])); b.metric('Avisos predictivos',len(avisos)); c.metric('Pronósticos de estado',len(estados))
+    st.dataframe(r['detectadas']); st.dataframe(avisos)
+    with st.expander('Predicciones de estado (emisión y objetivo)'): st.dataframe(estados)
 if 'publicaciones' in st.session_state:
     st.subheader('Publicaciones del gestor'); st.dataframe(st.session_state.publicaciones)

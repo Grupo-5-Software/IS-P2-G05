@@ -4,6 +4,13 @@
   "instantes_train": 110758,
   "instantes_test": 27690,
   "corte_utc": "2025-04-24T00:30:47.094000+00:00",
+  "bordes_cv": [
+    "2025-04-04T22:00:48.840000+00:00",
+    "2025-04-09T16:38:18.403500+00:00",
+    "2025-04-14T11:15:47.967000+00:00",
+    "2025-04-19T05:53:17.530500+00:00",
+    "2025-04-24T00:30:47.094000+00:00"
+  ],
   "limites_train": {
     "voltageReceiver1/a": [
       0.0,
@@ -23,9 +30,32 @@
     ]
   },
   "semillas": {
-    "train": 42,
-    "test": 907
+    "train": [
+      142,
+      143,
+      144,
+      145
+    ],
+    "test": 1907
   },
+  "donantes": [
+    [
+      "2025-04-05T14:25:46.963000+00:00",
+      "2025-04-06T15:16:46.030000+00:00"
+    ],
+    [
+      "2025-04-08T05:45:06.204000+00:00"
+    ],
+    [
+      "2025-04-08T07:45:42.952000+00:00"
+    ],
+    [
+      "2025-04-08T12:55:25.175000+00:00"
+    ],
+    [
+      "2025-04-09T05:45:24.230000+00:00"
+    ]
+  ],
   "particiones": {
     "train": {
       "original": {
@@ -33,14 +63,18 @@
         "eventos": {
           "salto_voltaje": 267,
           "bloqueo_prolongado": 0
-        }
+        },
+        "estados_ocupados": 385,
+        "entradas_ocupacion": 44
       },
       "semisintetico": {
-        "registros": 328768,
+        "registros": 329242,
         "eventos": {
-          "salto_voltaje": 327,
+          "salto_voltaje": 840,
           "bloqueo_prolongado": 60
-        }
+        },
+        "estados_ocupados": 1153,
+        "entradas_ocupacion": 92
       }
     },
     "test": {
@@ -49,14 +83,18 @@
         "eventos": {
           "salto_voltaje": 0,
           "bloqueo_prolongado": 0
-        }
+        },
+        "estados_ocupados": 0,
+        "entradas_ocupacion": 0
       },
       "semisintetico": {
-        "registros": 82176,
+        "registros": 82266,
         "eventos": {
-          "salto_voltaje": 15,
+          "salto_voltaje": 135,
           "bloqueo_prolongado": 15
-        }
+        },
+        "estados_ocupados": 192,
+        "entradas_ocupacion": 12
       }
     }
   }

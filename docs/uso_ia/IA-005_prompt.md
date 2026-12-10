@@ -1,0 +1,1 @@
+tengo esto: dime si hago ya commit y push o tengo bastante lio y cosas innecesarias , limpiamelo y organizamelo bien , ademas los test del codigo creo que no tenian que estar en este momento , es lo siguiente , pero verificalo por si acaso

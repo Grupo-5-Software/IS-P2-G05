@@ -1,3 +1,9 @@
-train {'original': {'registros': 332278, 'eventos': {'salto_voltaje': 267, 'bloqueo_prolongado': 0}}, 'semisintetico': {'registros': 328768, 'eventos': {'salto_voltaje': 327, 'bloqueo_prolongado': 60}}}
-test {'original': {'registros': 83070, 'eventos': {'salto_voltaje': 0, 'bloqueo_prolongado': 0}}, 'semisintetico': {'registros': 82176, 'eventos': {'salto_voltaje': 15, 'bloqueo_prolongado': 15}}}
-Generación completada: 224 eventos y controles.
+B0 anomalías/controles 44 ocupaciones/controles 18
+B1 anomalías/controles 44 ocupaciones/controles 18
+B2 anomalías/controles 44 ocupaciones/controles 18
+B3 anomalías/controles 44 ocupaciones/controles 18
+B4 anomalías/controles 44 ocupaciones/controles 18
+train {'original': {'registros': 332278, 'eventos': {'salto_voltaje': 267, 'bloqueo_prolongado': 0}, 'estados_ocupados': 385, 'entradas_ocupacion': 44}}
+train {'original': {'registros': 332278, 'eventos': {'salto_voltaje': 267, 'bloqueo_prolongado': 0}, 'estados_ocupados': 385, 'entradas_ocupacion': 44}, 'semisintetico': {'registros': 329242, 'eventos': {'salto_voltaje': 840, 'bloqueo_prolongado': 60}, 'estados_ocupados': 1153, 'entradas_ocupacion': 92}}
+test {'original': {'registros': 83070, 'eventos': {'salto_voltaje': 0, 'bloqueo_prolongado': 0}, 'estados_ocupados': 0, 'entradas_ocupacion': 0}}
+test {'original': {'registros': 83070, 'eventos': {'salto_voltaje': 0, 'bloqueo_prolongado': 0}, 'estados_ocupados': 0, 'entradas_ocupacion': 0}, 'semisintetico': {'registros': 82266, 'eventos': {'salto_voltaje': 135, 'bloqueo_prolongado': 15}, 'estados_ocupados': 192, 'entradas_ocupacion': 12}}

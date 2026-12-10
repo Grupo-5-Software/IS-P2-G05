@@ -1,10 +1,40 @@
+# Entornos y caches de Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-# Datos y artefactos generados: no subir a un repositorio público sin permiso.
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Entorno local y configuración de editores
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datos, modelos y gráficas derivadas: conservar localmente; no publicar sin permiso
 data/raw/*.csv
 data/processed/*.csv
 data/synthetic/*.csv
 models/*.joblib
 docs/ml/predicciones_*.csv
+docs/ml/demo_estado.html
+docs/ml/demo_estado.png
+
+# Archivos históricos completos (incluyen datos originales)
+historico/*.zip
+
+# Capturas locales de conversaciones: pueden contener datos personales
+# Incorporar a la entrega privada tras revisar su contenido.
+docs/capturas/*
+!docs/capturas/.gitkeep
+
+# Ficheros temporales del generador de pruebas
+tests/data_fake/

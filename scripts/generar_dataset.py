@@ -1,141 +1,78 @@
-"""Simulación semisintética reproducible; conserva intacto el CSV original."""
-import argparse
-import json
+"""V2: anomalías y trasplante de episodios multicanal con donantes tempranos."""
+import argparse, json, hashlib
 from pathlib import Path
-import hashlib
 import numpy as np
 import pandas as pd
+from scripts._inyeccion_base import _leer, _guardar, _simular, COLUMNAS
 from src.acceso_datos.lectorCSV import LectorCSV
 from src.servidor._series import _eventos, TIPOS, RECEPTORES
 
-COLUMNAS=['measurement','time','ttc_channel','ttc_id','ttc_name','value']
+def _donantes(df):
+    s=df[df.measurement.eq('status')].copy(); s['racha']=s.value.ne(s.value.shift()).cumsum()
+    return [(g.time.min(),g.time.max()) for _,g in s[s.value.eq(0)].groupby('racha') if len(g)>=8 and 50 <= (g.time.max()-g.time.min()).total_seconds() <= 180]
 
-def _guardar(df,ruta):
-    copia=df.copy()
-    copia['time']=copia.time.map(lambda x:x.isoformat())
-    copia.to_csv(ruta,index=False)
-
-def _leer(ruta):
-    df=pd.read_csv(ruta,dtype={'ttc_id':str,'ttc_name':str})
-    df['time']=pd.to_datetime(df.time,format='ISO8601',utc=True)
-    return df.sort_values('time',kind='stable').reset_index(drop=True)
-
-def _simular(df, limites, semilla, n, particion):
-    """Inyección y controles en ventanas normales separadas por guardas temporales."""
-    rng=np.random.default_rng(semilla)
-    df=df.reset_index(drop=True).copy()
-    t=df.time.astype('int64').to_numpy()/1e9
-    v=df.value.to_numpy(dtype=float,copy=True)
-    conservar=np.ones(len(df),dtype=bool)
-    circuito=df.ttc_id.to_numpy(); medidas=df.measurement.to_numpy(); canales=df.ttc_channel.to_numpy()
-    manifiesto=[]; reservas=[]; ids=list(df.ttc_id.unique()); plan=[]
-    for tipo in TIPOS:
-        patrones=['repentino','deriva','inestabilidad'] if tipo==TIPOS[0] else ['repentino','intermitencia','intermitencia']
-        plan.extend((tipo,patrones[i%3],True) for i in range(n))
-        plan.extend((tipo,patrones[1+i%2],False) for i in range(max(1,n//2)))
-    rng.shuffle(plan)
-    for j,(tipo,patron,positivo) in enumerate(plan):
-        aceptado=False
-        for intento in range(500):
-            idd=str(rng.choice(ids)); centro=float(rng.uniform(t[0]+300,t[-1]-600))
-            pre=float(rng.integers(30,121)) if patron!='repentino' else 0.
-            dur=float(rng.integers(150,361)) if tipo==TIPOS[1] and positivo else float(rng.integers(30,91))
-            a=centro-pre-180; b=centro+dur+180
-            if any(idd==d and a<r and b>l for d,l,r in reservas): continue
-            lo,hi=np.searchsorted(t,[a,b]); idx=np.arange(lo,hi); idx=idx[circuito[idx]==idd]
-            if len(idx)<30: continue
-            est=idx[medidas[idx]=='status']
-            if len(est)<15 or np.any(v[est]!=1) or np.max(np.diff(t[est]),initial=0)>100: continue
-            normal=True
-            for receptor in RECEPTORES:
-                for canal in ('a','b'):
-                    q=idx[(medidas[idx]==receptor)&(canales[idx]==canal)]
-                    if len(q)<10 or np.max(np.abs(np.diff(v[q])),initial=0)>=0.5-1e-12: normal=False
-            if not normal: continue
-            datos={'particion':particion,'id':f'{particion}-{j+1:03d}','ttc_id':idd,'tipo':tipo,
-                   'patron':patron,'incidencia':positivo,'semilla':semilla,'precursor_segundos':pre,
-                   'duracion_programada_segundos':dur}
-            if tipo==TIPOS[0]:
-                receptor=str(rng.choice(RECEPTORES)); canal=str(rng.choice(['a','b']))
-                q=idx[(medidas[idx]==receptor)&(canales[idx]==canal)]; qt=t[q]; base=v[q].copy(); nuevo=base.copy()
-                k=int(np.searchsorted(qt,centro))
-                if k<2 or k>=len(q)-2: continue
-                inicio=qt[k]; minimo,maximo=limites[(receptor,canal)]
-                amp=float(rng.uniform(.55,.9)) if positivo else float(rng.uniform(.12,.28))
-                signo=-1 if base[k-1]-amp>=minimo else 1
-                if not minimo<=base[k-1]+signo*amp<=maximo: continue
-                antes=(qt>=inicio-pre)&(qt<inicio) if pre else np.zeros(len(q),bool)
-                intensidad=float(rng.uniform(.035,.13))
-                if antes.any():
-                    progreso=(qt[antes]-(inicio-pre))/pre
-                    if patron=='deriva': nuevo[antes]+=signo*intensidad*progreso
-                    else: nuevo[antes]+=rng.normal(0,intensidad,len(progreso))*progreso
-                medio=(qt>=inicio)&(qt<inicio+dur)
-                objetivo=nuevo[k-1]+signo*amp; desplaz=objetivo-base[k]
-                nuevo[medio]+=desplaz
-                rec=(qt>=inicio+dur)&(qt<inicio+dur+45)
-                nuevo[rec]+=desplaz*(1-(qt[rec]-inicio-dur)/45)
-                nuevo=np.clip(nuevo,minimo,maximo)
-                saltos=np.flatnonzero(np.abs(np.diff(nuevo))>=.5-1e-12)+1
-                if positivo and (len(saltos)!=1 or saltos[0]!=k or abs(nuevo[k]-nuevo[k-1])<.5): continue
-                if not positivo and len(saltos): continue
-                v[q]=nuevo
-                datos.update(canal=canal,receptor=receptor,amplitud_objetivo=amp,
-                             intensidad_precursor=intensidad,delta_real=float(abs(nuevo[k]-nuevo[k-1])),
-                             inicio=df.time.iloc[q[k]].isoformat(),
-                             fin=pd.Timestamp(inicio+dur+45,unit='s',tz='UTC').isoformat(),
-                             registros_afectados=int(np.count_nonzero(nuevo!=base)))
-            else:
-                inicio=centro; retirar=np.zeros(len(idx),dtype=bool)
-                if patron!='repentino':
-                    for frac in (.2,.5,.75):
-                        p=inicio-pre+pre*frac; ancho=float(rng.uniform(2,7))*(1+frac)
-                        retirar|=(t[idx]>=p)&(t[idx]<min(p+ancho,inicio-1))
-                retirar|=(t[idx]>=inicio)&(t[idx]<inicio+dur)
-                tiempos=np.unique(t[idx[~retirar]]); gaps=np.diff(tiempos); largos=np.flatnonzero(gaps>120)
-                if positivo and len(largos)!=1: continue
-                if not positivo and len(largos): continue
-                if positivo:
-                    k=largos[0]; ini_real=tiempos[k]; fin_real=tiempos[k+1]; gap=gaps[k]
-                    if not (ini_real<=inicio<fin_real): continue
-                    i0=idx[~retirar][np.searchsorted(t[idx[~retirar]],ini_real)]
-                    i1=idx[~retirar][np.searchsorted(t[idx[~retirar]],fin_real)]
-                    inicio_iso=df.time.iloc[i0].isoformat(); fin_iso=df.time.iloc[i1].isoformat()
-                else:
-                    ini_real=inicio; fin_real=inicio+dur; gap=float(gaps.max(initial=0))
-                    inicio_iso=pd.Timestamp(ini_real,unit='s',tz='UTC').isoformat(); fin_iso=pd.Timestamp(fin_real,unit='s',tz='UTC').isoformat()
-                conservar[idx[retirar]]=False
-                datos.update(inicio=inicio_iso,fin=fin_iso,duracion_observada_segundos=float(gap),registros_afectados=int(retirar.sum()))
-            reservas.append((idd,a,b)); manifiesto.append(datos); aceptado=True; break
-        if not aceptado: raise RuntimeError(f'No se encontró ventana admisible para {particion}: {tipo}/{patron}/{positivo}')
-    df['value']=v
-    return df.loc[conservar,COLUMNAS],manifiesto
+def _trasplantar(df, original, donantes, manifiesto, seed, n, bloque, particion, limites):
+    rng=np.random.default_rng(seed); df=df.sort_values('time').reset_index(drop=True)
+    t=df.time.astype('int64').to_numpy()/1e9; ot=original.time.astype('int64').to_numpy()/1e9
+    reservas=[(pd.Timestamp(m['inicio']).timestamp()-600,pd.Timestamp(m['fin']).timestamp()+300) for m in manifiesto]
+    eliminar=np.zeros(len(df),bool); fragmentos=[]; log=[]
+    estado=df.measurement.eq('status').to_numpy(); val=df.value.to_numpy()
+    for j in range(n+n//2):
+        positivo=j<n; a,b=donantes[j%len(donantes)]
+        origen_a=a-pd.Timedelta(seconds=90); origen_b=b+pd.Timedelta(seconds=120)
+        if not positivo:
+            dur=origen_b-origen_a; origen_b=a-pd.Timedelta(seconds=240); origen_a=origen_b-dur
+        plantilla=original.iloc[slice(*np.searchsorted(ot,[origen_a.timestamp(),origen_b.timestamp()]))].copy()
+        if plantilla.empty or (not positivo and plantilla.loc[plantilla.measurement.eq('status'),'value'].ne(1).any()): raise RuntimeError('Donante de control inválido')
+        origen=plantilla.time.min(); escala=float(rng.uniform(.97,1.03)); duracion=(plantilla.time.max()-origen).total_seconds()*escala
+        for intento in range(1200):
+            centro=rng.uniform(max(t[0]+600,origen_b.timestamp()+600),t[-1]-900)
+            lo=np.searchsorted(t,centro)
+            while lo>0 and t[lo]-t[lo-1]<10: lo-=1
+            inicio=t[lo]; fin=inicio+duracion
+            if any(inicio-300<r and fin+300>l for l,r in reservas):continue
+            l,r=np.searchsorted(t,[inicio-180,fin+180]); idx=np.arange(l,r)
+            if len(idx)<30 or np.any(val[idx[estado[idx]]]!=1):continue
+            sub=df.iloc[l:r]
+            if any(g.value.diff().abs().ge(.5).any() for _,g in sub[sub.measurement.isin(RECEPTORES)].groupby(['measurement','ttc_channel'])):continue
+            iz,de=np.searchsorted(t,[inicio,fin+1e-6]); nuevo=plantilla.copy()
+            nuevo['time']=pd.Timestamp(inicio,unit='s',tz='UTC')+(nuevo.time-origen)*escala
+            for (rec,can),grupo in nuevo[nuevo.measurement.isin(RECEPTORES)].groupby(['measurement','ttc_channel']):
+                minimo,maximo=limites[(rec,can)]; factor=float(rng.uniform(.97,1.03)); med=float(grupo.value.median())
+                nuevo.loc[grupo.index,'value']=np.clip(med+factor*(grupo.value-med),minimo,maximo)
+            nuevo['ttc_id']=df.ttc_id.iloc[0]; nuevo['ttc_name']=df.ttc_name.iloc[0]
+            tiempos=np.unique(np.r_[t[max(0,iz-1):iz],nuevo.time.astype('int64').to_numpy()/1e9,t[de:de+1]])
+            if np.diff(tiempos).max(initial=0)>120:continue
+            eliminar[iz:de]=True;fragmentos.append(nuevo);reservas.append((inicio-300,fin+300))
+            occ=nuevo[nuevo.measurement.eq('status')&nuevo.value.eq(0)]
+            log.append(dict(particion=particion,bloque=bloque,id=f'{bloque}-ocup-{j+1}',tipo='ocupacion',patron='plantilla_real' if positivo else 'control_empalme',incidencia=positivo,semilla=seed,donante_inicio=a.isoformat(),donante_fin=b.isoformat(),escala_temporal=escala,inicio=(occ.time.min() if positivo else nuevo.time.min()).isoformat(),fin=(occ.time.max() if positivo else nuevo.time.max()).isoformat(),inicio_fragmento=nuevo.time.min().isoformat(),fin_fragmento=nuevo.time.max().isoformat(),registros_reemplazados=de-iz,registros_insertados=len(nuevo)))
+            break
+        else: raise RuntimeError(f'No se encontró espacio para ocupación {bloque}/{j}')
+    return pd.concat([df.loc[~eliminar],*fragmentos],ignore_index=True).sort_values('time',kind='stable')[COLUMNAS],log
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--csv',default='data/raw/TTC_4.csv');p.add_argument('--salida',default='data')
-    p.add_argument('--eventos-train',type=int,default=60);p.add_argument('--eventos-test',type=int,default=15)
-    args=p.parse_args(); raiz=Path(args.salida); (raiz/'processed').mkdir(parents=True,exist_ok=True);(raiz/'synthetic').mkdir(parents=True,exist_ok=True)
-    original=_leer(args.csv)
-    instantes=original.time.drop_duplicates().sort_values().reset_index(drop=True); corte=instantes.iloc[int(.8*len(instantes))]
-    train=original[original.time<corte]; test=original[original.time>=corte]
-    limites={(r,c):(float(s.value.min()),float(s.value.max())) for (r,c),s in train[train.measurement.isin(RECEPTORES)].groupby(['measurement','ttc_channel'])}
-    meta={'csv_sha256':hashlib.sha256(Path(args.csv).read_bytes()).hexdigest(),'instantes_originales':len(instantes),
-          'instantes_train':int(train.time.nunique()),'instantes_test':int(test.time.nunique()),'corte_utc':corte.isoformat(),
-          'limites_train':{f'{r}/{c}':v for (r,c),v in limites.items()},'semillas':{'train':42,'test':907},'particiones':{}}
-    manifiesto=[]
-    for nombre,df,seed,n in [('train',train,42,args.eventos_train),('test',test,907,args.eventos_test)]:
-        real=raiz/'processed'/f'{nombre}_original.csv'; sintetico=raiz/'synthetic'/f'{nombre}_synthetic.csv'
-        _guardar(df,real); mod,log=_simular(df,limites,seed,n,nombre); _guardar(mod,sintetico); manifiesto.extend(log)
-        datos={}
-        for etiqueta,ruta in [('original',real),('semisintetico',sintetico)]:
-            serie=LectorCSV().leer(ruta,None); eventos=_eventos(serie)
-            datos[etiqueta]={'registros':int(len(df) if etiqueta=='original' else len(mod)),
-                             'eventos':{tipo:sum(e['tipo']==tipo for e in eventos) for tipo in TIPOS}}
-        meta['particiones'][nombre]=datos
-        print(nombre,datos,flush=True)
-    pd.DataFrame(manifiesto).to_csv(raiz/'synthetic'/'incidencias_inyectadas.csv',index=False)
-    (raiz/'synthetic'/'metadatos.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
-    print('Generación completada:',len(manifiesto),'eventos y controles.',flush=True)
-
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--csv',default='data/raw/TTC_4.csv');p.add_argument('--salida',default='data');args=p.parse_args()
+    raiz=Path(args.salida);(raiz/'processed').mkdir(parents=True,exist_ok=True);(raiz/'synthetic').mkdir(parents=True,exist_ok=True)
+    raw=_leer(args.csv); inst=raw.time.drop_duplicates().reset_index(drop=True);corte=inst.iloc[int(.8*len(inst))]
+    train=raw[raw.time<corte];test=raw[raw.time>=corte]; limites={(r,c):(float(s.value.min()),float(s.value.max())) for (r,c),s in train[train.measurement.isin(RECEPTORES)].groupby(['measurement','ttc_channel'])}
+    bordes=[train.time.min()+(corte-train.time.min())*i/4 for i in range(4)]+[corte]; don=_donantes(train[train.time<bordes[1]])
+    if len(don)<6: raise RuntimeError('Se requieren seis donantes tempranos distintos')
+    grupos=[don[:2],[don[2]],[don[3]],[don[4]],[don[5]]]
+    meta={'csv_sha256':hashlib.sha256(Path(args.csv).read_bytes()).hexdigest(),'instantes_originales':len(inst),'instantes_train':int(train.time.nunique()),'instantes_test':int(test.time.nunique()),'corte_utc':corte.isoformat(),'bordes_cv':[b.isoformat() for b in bordes], 'limites_train':{f'{r}/{c}':v for (r,c),v in limites.items()},'semillas':{'train':[142,143,144,145],'test':1907},'donantes':[[a.isoformat() for a,b in g] for g in grupos],'particiones':{}}
+    manifiesto=[];train_mod=[]
+    for i in range(5):
+        nombre='train' if i<4 else 'test';bloque=f'B{i}';df=train[(train.time>=bordes[i])&(train.time<bordes[i+1])] if i<4 else test;semilla=142+i if i<4 else 1907
+        mod,log=_simular(df,limites,semilla,15,nombre)
+        for j,m in enumerate(log):m['bloque']=bloque;m['id']=f'{bloque}-anom-{j+1}'
+        mod,ocup=_trasplantar(mod,train,grupos[i],log,semilla+500,12,bloque,nombre,limites); manifiesto.extend(log+ocup)
+        if i<4:train_mod.append(mod)
+        else:test_mod=mod
+        print(bloque,'anomalías/controles',len(log),'ocupaciones/controles',len(ocup),flush=True)
+    for nombre,df,mod in [('train',train,pd.concat(train_mod)),('test',test,test_mod)]:
+        real=raiz/'processed'/f'{nombre}_original.csv'; sin=raiz/'synthetic'/f'{nombre}_synthetic.csv';_guardar(df,real);_guardar(mod,sin);meta['particiones'][nombre]={}
+        for etiqueta,ruta in [('original',real),('semisintetico',sin)]:
+            serie=LectorCSV().leer(ruta,None); eventos=_eventos(serie);st=serie.dropna(subset=['estado']).drop_duplicates('time')
+            meta['particiones'][nombre][etiqueta]={'registros':len(df) if etiqueta=='original' else len(mod),'eventos':{tipo:sum(e['tipo']==tipo for e in eventos) for tipo in TIPOS},'estados_ocupados':int(st.estado.eq(0).sum()),'entradas_ocupacion':int((st.estado.eq(0)&st.estado.shift().ne(0)).sum())}
+            print(nombre,meta['particiones'][nombre],flush=True)
+    pd.DataFrame(manifiesto).to_csv(raiz/'synthetic'/'incidencias_inyectadas.csv',index=False);(raiz/'synthetic'/'metadatos.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
 if __name__=='__main__':main()

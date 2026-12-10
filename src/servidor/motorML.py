@@ -2,7 +2,7 @@ from pathlib import Path
 import os
 import joblib
 import pandas as pd
-from ._series import _eventos, _caracteristicas, _salto, _id, TIPOS, HORIZONTE
+from ._series import _eventos, _caracteristicas, _salto, _id, TIPOS, HORIZONTE, OBJETIVOS, MAX_EDAD_ESTADO, _puntuacion
 from .dispositivo import _limites
 
 class MotorML:
@@ -43,15 +43,24 @@ class MotorML:
         if x.empty: return []
         b = self.modeloEntrenado
         x = x.reindex(columns=b['columnas'])
+        objetivos = tuple(t for t in OBJETIVOS if t in b['modelos'])
         dispositivo = str(serie.ttc_id.iloc[0]); predichas=[]
-        for tipo in TIPOS:
-            p = b['modelos'][tipo].predict_proba(x)[:,1]
+        for tipo in objetivos:
+            p = _puntuacion(b,tipo,x)
             umbral = b['umbrales'][tipo]
-            for t, prob in zip(x.index,p):
-                if prob >= umbral:
-                    predichas.append(dict(id=_id(dispositivo,tipo,t,'pred'),idDispositivo=dispositivo,
-                        tipo=tipo,emitidaEn=t,hasta=t+pd.Timedelta(seconds=HORIZONTE),
-                        horizonteSegundos=HORIZONTE,probabilidad=float(prob),umbral=float(umbral)))
+            for i,(t,prob) in enumerate(zip(x.index,p)):
+                if tipo=='estado_ocupacion':
+                    # No se emite un estado anticipado si el último status es demasiado antiguo.
+                    if pd.isna(x.edad_estado.iloc[i]) or x.edad_estado.iloc[i]>MAX_EDAD_ESTADO: continue
+                elif prob < umbral: continue
+                registro=dict(id=_id(dispositivo,tipo,t,'pred'),idDispositivo=dispositivo,
+                    tipo=tipo,emitidaEn=t,hasta=t+pd.Timedelta(seconds=HORIZONTE),
+                    horizonteSegundos=HORIZONTE,probabilidad=float(prob),umbral=float(umbral))
+                if tipo=='estado_ocupacion':
+                    registro.update(estadoPredicho=0 if prob>=umbral else 1,
+                        objetivoEn=registro['hasta'],estadoObservado=int(x.estado_ultimo.iloc[i]),
+                        probabilidadOcupacion=float(prob))
+                predichas.append(registro)
         return sorted(predichas,key=lambda p:(p['emitidaEn'],p['tipo']))
 
     def esBloqueo(self, duracion):

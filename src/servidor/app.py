@@ -6,7 +6,7 @@ from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body
 from .aPIREST import APIREST
 from ._serializar import _json
 
-app = FastAPI(title='Incidencias ferroviarias G05',version='1.0')
+app = FastAPI(title='Incidencias ferroviarias G05',version='2.0')
 _api = APIREST()
 _lock = RLock()
 

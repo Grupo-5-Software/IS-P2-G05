@@ -1,0 +1,8 @@
+{
+  "inicio": "2025-04-24T11:27:56.911455441+00:00",
+  "fin": "2025-04-24T11:34:35.901030229+00:00",
+  "entrada_observada": "2025-04-24T11:30:06.911455441+00:00",
+  "salida_observada": "2025-04-24T11:32:25.901030229+00:00",
+  "fuente": "test_synthetic.csv",
+  "criterio": "Primer episodio con entrada y salida evaluables, no elegido por \u00e9xito."
+}
