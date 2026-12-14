@@ -73,7 +73,7 @@
             "train_ajuste": 8925,
             "validacion": 41247,
             "positivos": 463,
-            "average_precision": 0.41661529810620634
+            "average_precision": 0.41615601165391297
           },
           {
             "fold": 2,
@@ -83,7 +83,7 @@
             "train_ajuste": 18648,
             "validacion": 41247,
             "positivos": 333,
-            "average_precision": 0.3755469865002568
+            "average_precision": 0.37571673543599937
           },
           {
             "fold": 3,
@@ -93,25 +93,25 @@
             "train_ajuste": 25641,
             "validacion": 41247,
             "positivos": 410,
-            "average_precision": 0.373768756159227
+            "average_precision": 0.37341599314444746
           }
         ],
         "oof": {
           "ventanas": 123741,
           "positivas": 1206,
-          "umbral": 0.9393650227091492,
-          "TN": 121904,
-          "FP": 631,
-          "FN": 674,
-          "TP": 532,
-          "precision": 0.45743766122098023,
-          "recall": 0.44112769485903813,
-          "f1": 0.4491346559729844,
-          "average_precision": 0.3841081245283556,
-          "ventanas_falsa_alarma_por_hora": 1.835769874172667
+          "umbral": 0.9375008026175293,
+          "TN": 121897,
+          "FP": 638,
+          "FN": 673,
+          "TP": 533,
+          "precision": 0.4551665243381725,
+          "recall": 0.4419568822553897,
+          "f1": 0.44846445098864113,
+          "average_precision": 0.38412348454720635,
+          "ventanas_falsa_alarma_por_hora": 1.8561349916357552
         },
         "ap_estado_actual_libre": null,
-        "criterio_seleccion": 0.3841081245283556
+        "criterio_seleccion": 0.38412348454720635
       },
       "RandomForest": {
         "folds": [
@@ -275,7 +275,7 @@
             "train_ajuste": 1890,
             "validacion": 41247,
             "positivos": 90,
-            "average_precision": 0.1079246005263002
+            "average_precision": 0.10792471506431241
           },
           {
             "fold": 2,
@@ -285,7 +285,7 @@
             "train_ajuste": 3780,
             "validacion": 41247,
             "positivos": 90,
-            "average_precision": 0.15000910406067827
+            "average_precision": 0.14608344036555482
           },
           {
             "fold": 3,
@@ -295,25 +295,25 @@
             "train_ajuste": 5670,
             "validacion": 41247,
             "positivos": 90,
-            "average_precision": 0.1759368183107579
+            "average_precision": 0.1772967964977542
           }
         ],
         "oof": {
           "ventanas": 123741,
           "positivas": 270,
-          "umbral": 0.9861512333435432,
-          "TN": 123035,
-          "FP": 436,
+          "umbral": 0.9861512690296037,
+          "TN": 123037,
+          "FP": 434,
           "FN": 113,
           "TP": 157,
-          "precision": 0.26475548060708265,
+          "precision": 0.2656514382402707,
           "recall": 0.5814814814814815,
-          "f1": 0.3638470451911935,
-          "average_precision": 0.13639685178795882,
-          "ventanas_falsa_alarma_por_hora": 1.2684558877009235
+          "f1": 0.36469221835075494,
+          "average_precision": 0.13605066134053687,
+          "ventanas_falsa_alarma_por_hora": 1.2626372827114698
         },
         "ap_estado_actual_libre": null,
-        "criterio_seleccion": 0.13639685178795882
+        "criterio_seleccion": 0.13605066134053687
       },
       "RandomForest": {
         "folds": [
@@ -477,7 +477,7 @@
             "train_ajuste": 6636,
             "validacion": 40693,
             "positivos": 287,
-            "average_precision": 0.44758548072525417
+            "average_precision": 0.44726917518039255
           },
           {
             "fold": 2,
@@ -487,7 +487,7 @@
             "train_ajuste": 12663,
             "validacion": 40681,
             "positivos": 172,
-            "average_precision": 0.3829140965826976
+            "average_precision": 0.38277200594386024
           },
           {
             "fold": 3,
@@ -497,25 +497,25 @@
             "train_ajuste": 16275,
             "validacion": 40714,
             "positivos": 173,
-            "average_precision": 0.4031812889128315
+            "average_precision": 0.40280933107937605
           }
         ],
         "oof": {
           "ventanas": 122088,
           "positivas": 632,
-          "umbral": 0.9999990054372383,
-          "TN": 121321,
-          "FP": 135,
-          "FN": 346,
-          "TP": 286,
-          "precision": 0.6793349168646081,
-          "recall": 0.4525316455696203,
-          "f1": 0.5432098765432098,
-          "average_precision": 0.4090248836787674,
-          "ventanas_falsa_alarma_por_hora": 0.398073520739139
+          "umbral": 0.9999992705687104,
+          "TN": 121327,
+          "FP": 129,
+          "FN": 347,
+          "TP": 285,
+          "precision": 0.6884057971014492,
+          "recall": 0.4509493670886076,
+          "f1": 0.5449330783938815,
+          "average_precision": 0.40823492866888916,
+          "ventanas_falsa_alarma_por_hora": 0.38038136426184394
         },
-        "ap_estado_actual_libre": 0.007587026055788105,
-        "criterio_seleccion": 0.20830595486727774
+        "ap_estado_actual_libre": 0.007626491665212605,
+        "criterio_seleccion": 0.2079307101670509
       },
       "RandomForest": {
         "folds": [
