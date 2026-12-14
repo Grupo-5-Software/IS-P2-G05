@@ -35,14 +35,11 @@ class VistaWeb:
         return self._pedir('PUT',f'/gestores/{gestor}/suscripciones/{quote(tipo,safe="")}')
 
     def dibujarLineas(self, datos):
-        from ._visualizacion import _figura
-        detalle=st.checkbox('Ver mediciones individuales (sin agregación)',value=False)
-        objetivo=st.checkbox('Mostrar también las predicciones en su instante objetivo (+60 s)',value=False)
-        superponer=st.checkbox('Superponer también la línea anticipada sobre el estado observado',value=False)
-        fig=_figura(datos,detalle,objetivo,superponer)
-        df=pd.DataFrame(datos.get('mediciones',[]))
-        if not df.empty:
-            st.download_button('Descargar mediciones de la selección',df.to_csv(index=False),'mediciones.csv','text/csv')
-        st.caption('Estado anticipado: valor previsto para t+60 s, mostrado en t. Las dos bandas comparten el eje temporal, sin desplazar observaciones. Verde: aviso con incidencia futura dentro de la ventana; rojo: falsa alarma evaluable; gris: futuro insuficiente. Puntuaciones no calibradas.')
-        st.plotly_chart(fig,use_container_width=True,config={'scrollZoom':True,'displaylogo':False})
+        from ._vista_estado import _figura_estado, _figura_voltajes
+        objetivo=st.checkbox('Comparar en la fecha objetivo (+60 s)',value=False)
+        fig=_figura_estado(datos,objetivo)
+        st.caption('Azul: estado observado. Naranja: pronóstico para t+60 s, mostrado en t salvo que actives la comparación en fecha objetivo. El estado observado nunca se desplaza.')
+        st.plotly_chart(fig,use_container_width=True,config={'scrollZoom':False,'displaylogo':False})
+        if st.checkbox('Mostrar voltajes del mismo intervalo',value=False):
+            st.plotly_chart(_figura_voltajes(datos),use_container_width=True,config={'scrollZoom':False,'displaylogo':False})
         return fig

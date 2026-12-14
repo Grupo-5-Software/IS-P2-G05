@@ -1,0 +1,18 @@
+state transitions                 emitidaEn                objetivoEn  estadoPredicho
+2025-04-24 11:28:00+00:00 2025-04-24 11:29:00+00:00               1
+2025-04-24 11:29:00+00:00 2025-04-24 11:30:00+00:00               0
+2025-04-24 11:30:00+00:00 2025-04-24 11:31:00+00:00               1
+2025-04-24 11:30:10+00:00 2025-04-24 11:31:10+00:00               0
+2025-04-24 11:31:20+00:00 2025-04-24 11:32:20+00:00               1
+detectadas 10 avisos 13 estados 40
+         tipo                              inicio     resultado  anticipacion_s
+salto_voltaje 2025-04-24 11:30:06.911455441+00:00 No anticipada             NaN
+salto_voltaje 2025-04-24 11:30:06.927557572+00:00 No anticipada             NaN
+salto_voltaje 2025-04-24 11:30:07.579693904+00:00 No anticipada             NaN
+salto_voltaje 2025-04-24 11:30:07.596802419+00:00 No anticipada             NaN
+salto_voltaje 2025-04-24 11:30:27.959960645+00:00    Anticipada       17.959960
+salto_voltaje 2025-04-24 11:30:27.977069160+00:00    Anticipada       17.977069
+salto_voltaje 2025-04-24 11:32:25.901030229+00:00    Anticipada       55.901030
+salto_voltaje 2025-04-24 11:32:25.901030229+00:00    Anticipada       55.901030
+salto_voltaje 2025-04-24 11:32:25.919145127+00:00    Anticipada       55.919145
+salto_voltaje 2025-04-24 11:32:25.919145127+00:00    Anticipada       55.919145

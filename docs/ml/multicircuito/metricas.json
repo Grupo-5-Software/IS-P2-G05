@@ -1,0 +1,573 @@
+{
+  "hipotesis": "Sensor anterior simulado con tiempos de llegada 50-100 s, controles y p\u00e9rdidas. Etiquetas objetivo de V2 sin cambios. No evidencia real de otro sensor.",
+  "cv": {
+    "RF": {
+      "metricas": {
+        "ventanas": 122088,
+        "positivas": 632,
+        "umbral": 0.9487278484468594,
+        "TN": 121116,
+        "FP": 340,
+        "FN": 72,
+        "TP": 560,
+        "precision": 0.6222222222222222,
+        "recall": 0.8860759493670886,
+        "f1": 0.7310704960835509,
+        "average_precision": 0.7591834299374157,
+        "ventanas_falsa_alarma_por_hora": 1.0025555337133871
+      },
+      "AP_libre": 0.4669771244936625,
+      "criterio": 0.6130802772155391
+    },
+    "HGB": {
+      "metricas": {
+        "ventanas": 122088,
+        "positivas": 632,
+        "umbral": 0.9938892305598627,
+        "TN": 121208,
+        "FP": 248,
+        "FN": 108,
+        "TP": 524,
+        "precision": 0.6787564766839378,
+        "recall": 0.8291139240506329,
+        "f1": 0.7464387464387464,
+        "average_precision": 0.8073832908549659,
+        "ventanas_falsa_alarma_por_hora": 0.7312758010615295
+      },
+      "AP_libre": 0.5710098246547848,
+      "criterio": 0.6891965577548753
+    },
+    "Logistica": {
+      "metricas": {
+        "ventanas": 122088,
+        "positivas": 632,
+        "umbral": 0.9677982592825509,
+        "TN": 120923,
+        "FP": 533,
+        "FN": 61,
+        "TP": 571,
+        "precision": 0.5172101449275363,
+        "recall": 0.9034810126582279,
+        "f1": 0.6578341013824884,
+        "average_precision": 0.5204134009290883,
+        "ventanas_falsa_alarma_por_hora": 1.571653233733045
+      },
+      "AP_libre": 0.38147197467620764,
+      "criterio": 0.45094268780264796
+    }
+  },
+  "seleccion": "HGB",
+  "umbral": 0.9938892305598627,
+  "evaluacion": {
+    "multicircuito": {
+      "metricas": {
+        "ventanas": 40836,
+        "positivas": 166,
+        "umbral": 0.9938892305598627,
+        "TN": 40651,
+        "FP": 19,
+        "FN": 31,
+        "TP": 135,
+        "precision": 0.8766233766233766,
+        "recall": 0.8132530120481928,
+        "f1": 0.84375,
+        "average_precision": 0.911444017804071,
+        "ventanas_falsa_alarma_por_hora": 0.1674992653540993
+      },
+      "transiciones": {
+        "entradas": {
+          "evaluables": 11,
+          "anticipadas": 10,
+          "recall": 0.9090909090909091,
+          "anticipacion_media_segundos": 45.5873515
+        },
+        "salidas": {
+          "evaluables": 12,
+          "anticipadas": 12,
+          "recall": 1.0,
+          "anticipacion_media_segundos": 55.329463000000004
+        },
+        "detalle": [
+          {
+            "momento": "2025-04-24T05:40:53.616593449+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 53.616593
+          },
+          {
+            "momento": "2025-04-24T11:30:06.911455441+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 56.911455
+          },
+          {
+            "momento": "2025-04-24T11:32:25.901030229+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 55.90103
+          },
+          {
+            "momento": "2025-04-25T10:18:35.259118512+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 55.259118
+          },
+          {
+            "momento": "2025-04-25T10:20:54.774841784+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 54.774841
+          },
+          {
+            "momento": "2025-04-25T14:12:37.606759991+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 37.606759
+          },
+          {
+            "momento": "2025-04-25T14:14:55.067102069+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 55.067102
+          },
+          {
+            "momento": "2025-04-26T05:19:56.478057869+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 56.478057
+          },
+          {
+            "momento": "2025-04-26T05:22:11.438497112+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 51.438497
+          },
+          {
+            "momento": "2025-04-27T01:05:09.673790694+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 59.67379
+          },
+          {
+            "momento": "2025-04-27T01:07:26.096527451+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 56.096527
+          },
+          {
+            "momento": "2025-04-27T02:16:51.495261421+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 51.495261
+          },
+          {
+            "momento": "2025-04-27T02:19:06.097952857+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 56.097952
+          },
+          {
+            "momento": "2025-04-27T08:12:25.989525297+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:14:42.268361517+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 52.268361
+          },
+          {
+            "momento": "2025-04-27T08:49:18.561608031+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 18.561608
+          },
+          {
+            "momento": "2025-04-27T08:51:38.330370471+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 58.33037
+          },
+          {
+            "momento": "2025-04-27T15:42:38.456987084+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 8.456987
+          },
+          {
+            "momento": "2025-04-27T15:44:58.538621755+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 58.538621
+          },
+          {
+            "momento": "2025-04-27T19:40:38.461135282+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 58.461135
+          },
+          {
+            "momento": "2025-04-27T19:42:53.303887841+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 53.303887
+          },
+          {
+            "momento": "2025-04-28T13:15:22.969345580+00:00",
+            "estado": 0,
+            "anticipada": true,
+            "anticipacion_segundos": 52.969345
+          },
+          {
+            "momento": "2025-04-28T13:17:38.519775735+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 58.519775
+          }
+        ]
+      }
+    },
+    "un_circuito": {
+      "metricas": {
+        "ventanas": 40836,
+        "positivas": 166,
+        "umbral": 0.6604917643675179,
+        "TN": 40656,
+        "FP": 14,
+        "FN": 72,
+        "TP": 94,
+        "precision": 0.8703703703703703,
+        "recall": 0.5662650602409639,
+        "f1": 0.6861313868613139,
+        "average_precision": 0.831387909258641,
+        "ventanas_falsa_alarma_por_hora": 0.12342051131354687
+      },
+      "transiciones": {
+        "entradas": {
+          "evaluables": 11,
+          "anticipadas": 0,
+          "recall": 0.0,
+          "anticipacion_media_segundos": null
+        },
+        "salidas": {
+          "evaluables": 12,
+          "anticipadas": 12,
+          "recall": 1.0,
+          "anticipacion_media_segundos": 43.662796333333326
+        },
+        "detalle": [
+          {
+            "momento": "2025-04-24T05:40:53.616593449+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 53.616593
+          },
+          {
+            "momento": "2025-04-24T11:30:06.911455441+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-24T11:32:25.901030229+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 25.90103
+          },
+          {
+            "momento": "2025-04-25T10:18:35.259118512+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-25T10:20:54.774841784+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 24.774841
+          },
+          {
+            "momento": "2025-04-25T14:12:37.606759991+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-25T14:14:55.067102069+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 55.067102
+          },
+          {
+            "momento": "2025-04-26T05:19:56.478057869+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-26T05:22:11.438497112+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 51.438497
+          },
+          {
+            "momento": "2025-04-27T01:05:09.673790694+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T01:07:26.096527451+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 46.096527
+          },
+          {
+            "momento": "2025-04-27T02:16:51.495261421+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T02:19:06.097952857+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 46.097952
+          },
+          {
+            "momento": "2025-04-27T08:12:25.989525297+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:14:42.268361517+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 52.268361
+          },
+          {
+            "momento": "2025-04-27T08:49:18.561608031+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:51:38.330370471+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 48.33037
+          },
+          {
+            "momento": "2025-04-27T15:42:38.456987084+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T15:44:58.538621755+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 38.538621
+          },
+          {
+            "momento": "2025-04-27T19:40:38.461135282+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T19:42:53.303887841+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 53.303887
+          },
+          {
+            "momento": "2025-04-28T13:15:22.969345580+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-28T13:17:38.519775735+00:00",
+            "estado": 1,
+            "anticipada": true,
+            "anticipacion_segundos": 28.519775
+          }
+        ]
+      }
+    },
+    "persistencia": {
+      "metricas": {
+        "ventanas": 40836,
+        "positivas": 166,
+        "umbral": 0.5,
+        "TN": 40598,
+        "FP": 72,
+        "FN": 72,
+        "TP": 94,
+        "precision": 0.5662650602409639,
+        "recall": 0.5662650602409639,
+        "f1": 0.5662650602409639,
+        "average_precision": 0.3224192686113246,
+        "ventanas_falsa_alarma_por_hora": 0.6347340581839553
+      },
+      "transiciones": {
+        "entradas": {
+          "evaluables": 11,
+          "anticipadas": 0,
+          "recall": 0.0,
+          "anticipacion_media_segundos": null
+        },
+        "salidas": {
+          "evaluables": 12,
+          "anticipadas": 0,
+          "recall": 0.0,
+          "anticipacion_media_segundos": null
+        },
+        "detalle": [
+          {
+            "momento": "2025-04-24T05:40:53.616593449+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-24T11:30:06.911455441+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-24T11:32:25.901030229+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-25T10:18:35.259118512+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-25T10:20:54.774841784+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-25T14:12:37.606759991+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-25T14:14:55.067102069+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-26T05:19:56.478057869+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-26T05:22:11.438497112+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T01:05:09.673790694+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T01:07:26.096527451+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T02:16:51.495261421+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T02:19:06.097952857+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:12:25.989525297+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:14:42.268361517+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:49:18.561608031+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T08:51:38.330370471+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T15:42:38.456987084+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T15:44:58.538621755+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T19:40:38.461135282+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-27T19:42:53.303887841+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-28T13:15:22.969345580+00:00",
+            "estado": 0,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          },
+          {
+            "momento": "2025-04-28T13:17:38.519775735+00:00",
+            "estado": 1,
+            "anticipada": false,
+            "anticipacion_segundos": null
+          }
+        ]
+      }
+    }
+  }
+}
