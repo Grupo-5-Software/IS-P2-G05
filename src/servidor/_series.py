@@ -178,4 +178,13 @@ def _persistencia(x,tipo):
 
 def _puntuacion(bundle,tipo,x):
     if bundle.get('algoritmos',{}).get(tipo)=='Persistencia': return _persistencia(x,tipo)
-    return bundle['modelos'][tipo].predict_proba(x)[:,1]
+    columnas=bundle.get('columnas_por_objetivo',{}).get(tipo)
+    if columnas is not None: x=x.reindex(columns=columnas)
+    modelo=bundle['modelos'][tipo]
+    if isinstance(modelo,dict):
+        p=np.zeros(len(x))
+        for estado in (0,1):
+            mask=x.estado_ultimo.eq(estado).to_numpy();m=modelo[estado]
+            if mask.any(): p[mask]=m if isinstance(m,float) else m.predict_proba(x.loc[mask])[:,1]
+        return p
+    return modelo.predict_proba(x)[:,1]

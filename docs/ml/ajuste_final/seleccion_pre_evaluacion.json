@@ -1,0 +1,240 @@
+{
+  "criterio": "Igual que V2: AP OOF; ocupación promedio de AP global y AP con estado actual libre. Umbral maximiza F1 OOF. Selección antes de consultar evaluación.",
+  "candidatos": {
+    "salto_voltaje": {
+      "V2": {
+        "algoritmo": "RandomForest",
+        "criterio_seleccion": 0.5923684401679111,
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.6618499998469567,
+          "TN": 122379,
+          "FP": 156,
+          "FN": 589,
+          "TP": 617,
+          "precision": 0.7981888745148771,
+          "recall": 0.511608623548922,
+          "f1": 0.6235472460838808,
+          "average_precision": 0.5923684401679111,
+          "ventanas_falsa_alarma_por_hora": 0.4538511891773947
+        }
+      },
+      "ExtraTrees": {
+        "criterio_seleccion": 0.6128644319009512,
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.4351950156174041,
+          "TN": 122306,
+          "FP": 229,
+          "FN": 512,
+          "TP": 694,
+          "precision": 0.7518959913326111,
+          "recall": 0.5754560530679934,
+          "f1": 0.651949271958666,
+          "average_precision": 0.6128644319009512,
+          "ventanas_falsa_alarma_por_hora": 0.6662302712924576
+        },
+        "ap_estado_actual_libre": null,
+        "ap_folds": [
+          0.5436495429139576,
+          0.6200278756621144,
+          0.6998487371967044
+        ],
+        "n_caracteristicas": 158
+      },
+      "RFEspecialista": {
+        "criterio_seleccion": 0.5850806210809508,
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 1206,
+          "umbral": 0.5121195150857331,
+          "TN": 122298,
+          "FP": 237,
+          "FN": 532,
+          "TP": 674,
+          "precision": 0.7398463227222832,
+          "recall": 0.5588723051409619,
+          "f1": 0.6367501180916391,
+          "average_precision": 0.5850806210809508,
+          "ventanas_falsa_alarma_por_hora": 0.6895046912502727
+        },
+        "ap_estado_actual_libre": null,
+        "ap_folds": [
+          0.5362549039064942,
+          0.6073767795981412,
+          0.6344390601284388
+        ],
+        "n_caracteristicas": 126
+      }
+    },
+    "bloqueo_prolongado": {
+      "V2": {
+        "algoritmo": "RandomForest",
+        "criterio_seleccion": 0.44015945964048386,
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.693953747211925,
+          "TN": 123343,
+          "FP": 128,
+          "FN": 94,
+          "TP": 176,
+          "precision": 0.5789473684210527,
+          "recall": 0.6518518518518519,
+          "f1": 0.6132404181184669,
+          "average_precision": 0.44015945964048386,
+          "ventanas_falsa_alarma_por_hora": 0.3723907193250418
+        }
+      },
+      "ExtraTrees": {
+        "criterio_seleccion": 0.3965587337745146,
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.8325383325516834,
+          "TN": 123345,
+          "FP": 126,
+          "FN": 93,
+          "TP": 177,
+          "precision": 0.5841584158415841,
+          "recall": 0.6555555555555556,
+          "f1": 0.6178010471204188,
+          "average_precision": 0.3965587337745146,
+          "ventanas_falsa_alarma_por_hora": 0.366572114335588
+        },
+        "ap_estado_actual_libre": null,
+        "ap_folds": [
+          0.40833946188855275,
+          0.3519736162504095,
+          0.3932567964458961
+        ],
+        "n_caracteristicas": 158
+      },
+      "RFEspecialista": {
+        "criterio_seleccion": 0.4719157876237431,
+        "oof": {
+          "ventanas": 123741,
+          "positivas": 270,
+          "umbral": 0.8822254636013986,
+          "TN": 123359,
+          "FP": 112,
+          "FN": 93,
+          "TP": 177,
+          "precision": 0.6124567474048442,
+          "recall": 0.6555555555555556,
+          "f1": 0.6332737030411449,
+          "average_precision": 0.4719157876237431,
+          "ventanas_falsa_alarma_por_hora": 0.32584187940941156
+        },
+        "ap_estado_actual_libre": null,
+        "ap_folds": [
+          0.4075329148666068,
+          0.4964597544151653,
+          0.5143255482618877
+        ],
+        "n_caracteristicas": 37
+      }
+    },
+    "estado_ocupacion": {
+      "V2": {
+        "algoritmo": "RandomForest",
+        "criterio_seleccion": 0.39777474234409477,
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.6604917643675179,
+          "TN": 121370,
+          "FP": 86,
+          "FN": 262,
+          "TP": 370,
+          "precision": 0.8114035087719298,
+          "recall": 0.5854430379746836,
+          "f1": 0.6801470588235294,
+          "average_precision": 0.6213437416821896,
+          "ventanas_falsa_alarma_por_hora": 0.2535875761745626
+        }
+      },
+      "ExtraTrees": {
+        "criterio_seleccion": 0.35724780352940105,
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.899299610798395,
+          "TN": 121419,
+          "FP": 37,
+          "FN": 306,
+          "TP": 326,
+          "precision": 0.8980716253443526,
+          "recall": 0.5158227848101266,
+          "f1": 0.6552763819095477,
+          "average_precision": 0.6021719377938513,
+          "ventanas_falsa_alarma_por_hora": 0.10910163160998625
+        },
+        "ap_estado_actual_libre": 0.11232366926495085,
+        "ap_folds": [
+          0.6317732615425842,
+          0.5571730139788909,
+          0.6260971379779425
+        ],
+        "n_caracteristicas": 158
+      },
+      "RFEspecialista": {
+        "criterio_seleccion": 0.3933101531858586,
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.6040727862211062,
+          "TN": 121365,
+          "FP": 91,
+          "FN": 256,
+          "TP": 376,
+          "precision": 0.8051391862955032,
+          "recall": 0.5949367088607594,
+          "f1": 0.6842584167424932,
+          "average_precision": 0.6200579193158692,
+          "ventanas_falsa_alarma_por_hora": 0.26833103990564183
+        },
+        "ap_estado_actual_libre": 0.16656238705584797,
+        "ap_folds": [
+          0.5966000166261243,
+          0.5793668001640107,
+          0.712173408485015
+        ],
+        "n_caracteristicas": 126
+      },
+      "RFCondicional": {
+        "criterio_seleccion": 0.36575445962814856,
+        "oof": {
+          "ventanas": 122088,
+          "positivas": 632,
+          "umbral": 0.5150980249394194,
+          "TN": 121362,
+          "FP": 94,
+          "FN": 261,
+          "TP": 371,
+          "precision": 0.7978494623655914,
+          "recall": 0.5870253164556962,
+          "f1": 0.6763901549680948,
+          "average_precision": 0.60548435603773,
+          "ventanas_falsa_alarma_por_hora": 0.27717711814428936
+        },
+        "ap_estado_actual_libre": 0.12602456321856711,
+        "ap_folds": [
+          0.5866646116981034,
+          0.5820544902607276,
+          0.6569261159025488
+        ],
+        "n_caracteristicas": 126
+      }
+    }
+  },
+  "seleccion": {
+    "salto_voltaje": "ExtraTrees",
+    "bloqueo_prolongado": "RFEspecialista",
+    "estado_ocupacion": "RandomForest"
+  },
+  "evaluacion": {},
+  "advertencia": "Test V2 reutilizado: comparación descriptiva, no validación independiente. No se modifican los datos."
+}

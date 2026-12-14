@@ -22,7 +22,9 @@ class MotorML:
         if serie.empty:
             return []
         if self.modeloEntrenado is None:
-            ruta = Path(os.environ.get('TTC_MODELO', Path(__file__).resolve().parents[2]/'models'/'random_forests.joblib'))
+            carpeta = Path(__file__).resolve().parents[2]/'models'
+            preferido = carpeta/'modelos_ajuste.joblib'
+            ruta = Path(os.environ.get('TTC_MODELO', preferido if preferido.is_file() else carpeta/'random_forests.joblib'))
             if not ruta.is_file():
                 raise RuntimeError('No hay modelo entrenado. Ejecuta python -m scripts.entrenar_modelos')
             # Solo cargar artefactos locales de confianza.

@@ -38,3 +38,6 @@ docs/capturas/*
 
 # Ficheros temporales del generador de pruebas
 tests/data_fake/
+
+# Predicciones derivadas del ajuste (locales, salvo autorización)
+docs/ml/ajuste_final/predicciones_*.csv
