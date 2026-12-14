@@ -1,0 +1,16 @@
+data/raw/TTC_4.csv mediciones 138450 avisos 405 eventos 267 estado 206412 trazas 18 puntos 7844 segundos 25.3
+avisos {'Acertado': 291, 'Falsa alarma': 114} eventos {'Anticipada': 216, 'No anticipada': 51} estado {'Acertado': 206241, 'Incorrecto': 158, 'No evaluable': 13} rango ('2025-04-04T22:00:48.840000+00:00', '2025-04-28T19:24:55.112000+00:00')
+ocupacion mediciones 36 avisos 13 eventos 10 estado 40 trazas 18 puntos 153 segundos 1.19
+avisos {'Acertado': 8, 'Falsa alarma': 5} eventos {'Anticipada': 6, 'No evaluable': 4} estado {'Acertado': 22, 'Incorrecto': 9, 'No evaluable': 9}
+bloqueo mediciones 34 avisos 6 eventos 1 estado 63 trazas 17 puntos 232 segundos 0.45
+avisos {'Acertado': 6} eventos {'Anticipada': 1} estado {'Acertado': 48, 'No evaluable': 15}
+                  emision                     hasta resultado                inicio_incidencia                        confirmacion  anticipacion_s
+2025-04-26 13:57:00+00:00 2025-04-26 13:58:00+00:00  Acertado 2025-04-26 13:57:52.237000+00:00 2025-04-26 13:59:52.237000001+00:00          52.237
+2025-04-26 13:57:10+00:00 2025-04-26 13:58:10+00:00  Acertado 2025-04-26 13:57:52.237000+00:00 2025-04-26 13:59:52.237000001+00:00          42.237
+2025-04-26 13:57:20+00:00 2025-04-26 13:58:20+00:00  Acertado 2025-04-26 13:57:52.237000+00:00 2025-04-26 13:59:52.237000001+00:00          32.237
+2025-04-26 13:57:30+00:00 2025-04-26 13:58:30+00:00  Acertado 2025-04-26 13:57:52.237000+00:00 2025-04-26 13:59:52.237000001+00:00          22.237
+2025-04-26 13:57:40+00:00 2025-04-26 13:58:40+00:00  Acertado 2025-04-26 13:57:52.237000+00:00 2025-04-26 13:59:52.237000001+00:00          12.237
+2025-04-26 13:57:50+00:00 2025-04-26 13:58:50+00:00  Acertado 2025-04-26 13:57:52.237000+00:00 2025-04-26 13:59:52.237000001+00:00           2.237
+test_synthetic_completo mediciones 27422 avisos 356 eventos 150 estado 41019 trazas 20 puntos 6258 segundos 4.83
+avisos {'Acertado': 194, 'Falsa alarma': 162} eventos {'Anticipada': 115, 'No anticipada': 35} estado {'Acertado': 40750, 'No evaluable': 183, 'Incorrecto': 86}
+Tras ampliar metadatos de cobertura, ocupacion: {'Acertado': 8, 'Falsa alarma': 5} {'Anticipada': 6, 'No anticipada': 4}

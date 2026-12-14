@@ -1,0 +1,15 @@
+salto_voltaje ExtraTrees 0.6128644319009512 0.651949271958666
+salto_voltaje RFEspecialista 0.5850806210809508 0.6367501180916391
+SELECCION salto_voltaje ExtraTrees
+bloqueo_prolongado ExtraTrees 0.3965587337745146 0.6178010471204188
+bloqueo_prolongado RFEspecialista 0.47191578762374314 0.6332737030411449
+SELECCION bloqueo_prolongado RFEspecialista
+estado_ocupacion ExtraTrees 0.35724780352940105 0.6552763819095477
+estado_ocupacion RFEspecialista 0.3933101531858586 0.6842584167424932
+SELECCION estado_ocupacion RandomForest
+EVAL original salto_voltaje {'TP': 0, 'FP': 0, 'FN': 0, 'f1': None, 'average_precision': None}
+EVAL original bloqueo_prolongado {'TP': 0, 'FP': 0, 'FN': 0, 'f1': None, 'average_precision': None}
+EVAL original estado_ocupacion {'TP': 0, 'FP': 0, 'FN': 0, 'f1': None, 'average_precision': None}
+EVAL semisintetico salto_voltaje {'TP': 141, 'FP': 119, 'FN': 118, 'f1': 0.5433526011560693, 'average_precision': 0.5998751362433514}
+EVAL semisintetico bloqueo_prolongado {'TP': 53, 'FP': 43, 'FN': 37, 'f1': 0.5698924731182796, 'average_precision': 0.4262988635788809}
+EVAL semisintetico estado_ocupacion {'TP': 94, 'FP': 14, 'FN': 72, 'f1': 0.6861313868613139, 'average_precision': 0.8313886277920448}

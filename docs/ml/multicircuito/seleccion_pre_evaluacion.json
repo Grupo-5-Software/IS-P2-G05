@@ -1,0 +1,61 @@
+{
+  "hipotesis": "Sensor anterior simulado con tiempos de llegada 50-100 s, controles y p\u00e9rdidas. Etiquetas objetivo de V2 sin cambios. No evidencia real de otro sensor.",
+  "cv": {
+    "RF": {
+      "metricas": {
+        "ventanas": 122088,
+        "positivas": 632,
+        "umbral": 0.9487278484468594,
+        "TN": 121116,
+        "FP": 340,
+        "FN": 72,
+        "TP": 560,
+        "precision": 0.6222222222222222,
+        "recall": 0.8860759493670886,
+        "f1": 0.7310704960835509,
+        "average_precision": 0.7591834299374157,
+        "ventanas_falsa_alarma_por_hora": 1.0025555337133871
+      },
+      "AP_libre": 0.4669771244936625,
+      "criterio": 0.6130802772155391
+    },
+    "HGB": {
+      "metricas": {
+        "ventanas": 122088,
+        "positivas": 632,
+        "umbral": 0.9938892305598627,
+        "TN": 121208,
+        "FP": 248,
+        "FN": 108,
+        "TP": 524,
+        "precision": 0.6787564766839378,
+        "recall": 0.8291139240506329,
+        "f1": 0.7464387464387464,
+        "average_precision": 0.8073832908549659,
+        "ventanas_falsa_alarma_por_hora": 0.7312758010615295
+      },
+      "AP_libre": 0.5710098246547848,
+      "criterio": 0.6891965577548753
+    },
+    "Logistica": {
+      "metricas": {
+        "ventanas": 122088,
+        "positivas": 632,
+        "umbral": 0.9677982592825509,
+        "TN": 120923,
+        "FP": 533,
+        "FN": 61,
+        "TP": 571,
+        "precision": 0.5172101449275363,
+        "recall": 0.9034810126582279,
+        "f1": 0.6578341013824884,
+        "average_precision": 0.5204134009290883,
+        "ventanas_falsa_alarma_por_hora": 1.571653233733045
+      },
+      "AP_libre": 0.38147197467620764,
+      "criterio": 0.45094268780264796
+    }
+  },
+  "seleccion": "HGB",
+  "umbral": 0.9938892305598627
+}

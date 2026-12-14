@@ -7,7 +7,7 @@ from math import isfinite
 from numbers import Real
 
 from ..acceso_datos.lectorCSV import LectorCSV
-from .dispositivo import Dispositivo
+from .dispositivo import Dispositivo, _limites
 
 
 class ServicioMediciones:
@@ -80,7 +80,10 @@ class ServicioMediciones:
                     ag = ag.rename(columns={"mean":"media", "min":"minimo", "max":"maximo", "count":"n"})
                     ag["canal"] = canal; ag["receptor"] = receptor
                     resumen.extend(ag.reset_index().to_dict("records"))
-        return {"mediciones": _json(datos.to_dict("records")),
+        inicio, fin, exacto = _limites(tiempo)
+        cobertura = {"inicioDatos": dispositivo.mediciones.time.min(), "finDatos": dispositivo.mediciones.time.max(),
+                     "inicioSeleccion": inicio, "finSeleccion": fin, "exacto": exacto}
+        return {"cobertura": _json(cobertura), "mediciones": _json(datos.to_dict("records")),
                 "porMinuto": _json(resumen),
                 **_json(dispositivo.consultarResultados(tiempo))}
 

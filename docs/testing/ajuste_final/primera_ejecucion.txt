@@ -1,0 +1,52 @@
+..F...F................................................................. [ 77%]
+..........s..........                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_bloqueo_onset_no_confirmacion ______________________
+
+    def test_bloqueo_onset_no_confirmacion():
+        d={'mediciones':[medicion(0),medicion(500)],'detectadas':[evento(240,'bloqueo_prolongado',confirmacion=361)],'predichas':[aviso(200,'bloqueo_prolongado','antes'),aviso(330,'bloqueo_prolongado','tarde')]}
+>       a,e=_emparejar(d);assert a.resultado.tolist()==['Acertado','Falsa alarma'];assert a.iloc[0].anticipacion_s==40;assert a.iloc[0].confirmacion==pd.Timestamp(t(361))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['Acertado', 'No evaluable'] == ['Acertado', 'Falsa alarma']
+E         
+E         At index 1 diff: 'No evaluable' != 'Falsa alarma'
+E         
+E         Full diff:
+E           [
+E               'Acertado',
+E         -     'Falsa alarma',
+E         +     'No evaluable',
+E           ]
+
+tests/test_ajuste_visual.py:26: AssertionError
+__________ test_eje_fecha_incluso_sin_eventos_y_extremos_conservados ___________
+
+    def test_eje_fecha_incluso_sin_eventos_y_extremos_conservados():
+        d={'mediciones':[medicion(0,vol=1.7),medicion(10,vol=.1),medicion(20,vol=1.8),medicion(60,vol=1.7)],'predichas':[],'detectadas':[]}
+        f=_figura(d);assert all(getattr(f.layout,x).type=='date' for x in ('xaxis','xaxis2','xaxis3','xaxis4'))
+>       r=next(tr for tr in f.data if tr.name.startswith('R1 · a'));assert r.customdata[0][0]==pytest.approx(.1);assert r.customdata[0][1]==pytest.approx(1.8)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ajuste_visual.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <tuple_iterator object at 0x7fc190283280>
+
+>   r=next(tr for tr in f.data if tr.name.startswith('R1 · a'));assert r.customdata[0][0]==pytest.approx(.1);assert r.customdata[0][1]==pytest.approx(1.8)
+                                  ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'startswith'
+
+tests/test_ajuste_visual.py:44: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_ajuste_visual.py::test_bloqueo_onset_no_confirmacion - AssertionError: assert ['Acertado', 'No evaluable'] == ['Acertado', 'Falsa alarma']
+  
+  At index 1 diff: 'No evaluable' != 'Falsa alarma'
+  
+  Full diff:
+    [
+        'Acertado',
+  -     'Falsa alarma',
+  +     'No evaluable',
+    ]
+FAILED tests/test_ajuste_visual.py::test_eje_fecha_incluso_sin_eventos_y_extremos_conservados - AttributeError: 'NoneType' object has no attribute 'startswith'
+2 failed, 90 passed, 1 skipped in 6.95s

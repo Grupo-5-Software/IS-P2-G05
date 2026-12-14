@@ -38,3 +38,10 @@ docs/capturas/*
 
 # Ficheros temporales del generador de pruebas
 tests/data_fake/
+
+# Predicciones derivadas del ajuste (locales, salvo autorización)
+docs/ml/ajuste_final/predicciones_*.csv
+# Simulación multicircuito: datos derivados y predicciones individuales locales
+data/simulacion_multicircuito/*.csv
+docs/ml/multicircuito/predicciones.csv
+docs/ml/multicircuito/manifiesto_sensor_simulado.csv

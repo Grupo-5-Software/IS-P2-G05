@@ -1,0 +1,30 @@
+........................................................................ [ 72%]
+.................s..........                                             [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                 Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------------------
+src/__init__.py                          0      0      0      0   100%
+src/acceso_datos/__init__.py             0      0      0      0   100%
+src/acceso_datos/lectorCSV.py           52      0     22      0   100%
+src/cliente/__init__.py                  0      0      0      0   100%
+src/cliente/_vista_estado.py            64      4     26      5    90%
+src/cliente/_visualizacion.py          127      9     68     13    88%
+src/cliente/vistaWeb.py                 37     14      8      1    53%
+src/servidor/__init__.py                 0      0      0      0   100%
+src/servidor/_multicircuito.py          18      0      4      2    91%
+src/servidor/_serializar.py             10      0     12      2    91%
+src/servidor/_series.py                156     13     60     10    87%
+src/servidor/aPIREST.py                 20      0      0      0   100%
+src/servidor/app.py                     42      2      6      2    92%
+src/servidor/canalIncidencias.py        18      0      6      2    92%
+src/servidor/dispositivo.py            110     10     56     10    88%
+src/servidor/motorML.py                 68      3     32      6    91%
+src/servidor/servicioAnalisis.py        22      0      6      1    96%
+src/servidor/servicioMediciones.py      69      0     36      2    98%
+----------------------------------------------------------------------
+TOTAL                                  813     55    342     56    89%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v1_integracion.py:113: Streamlit no está instalado en este entorno
+99 passed, 1 skipped in 17.55s

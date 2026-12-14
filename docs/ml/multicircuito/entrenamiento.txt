@@ -1,0 +1,14 @@
+train 115
+test 15
+RF 1 0.8536618689253712
+RF 2 0.8353840962566977
+RF 3 0.6637699325786363
+HGB 1 0.8157666302018495
+HGB 2 0.8949956542482146
+HGB 3 0.7077914158777532
+Logistica 1 0.547211755569813
+Logistica 2 0.6202665911848604
+Logistica 3 0.5037928615526459
+multicircuito {'ventanas': 40836, 'positivas': 166, 'umbral': 0.9938892305598627, 'TN': 40651, 'FP': 19, 'FN': 31, 'TP': 135, 'precision': 0.8766233766233766, 'recall': 0.8132530120481928, 'f1': 0.84375, 'average_precision': 0.911444017804071, 'ventanas_falsa_alarma_por_hora': 0.1674992653540993} {'entradas': {'evaluables': 11, 'anticipadas': 10, 'recall': 0.9090909090909091, 'anticipacion_media_segundos': 45.5873515}, 'salidas': {'evaluables': 12, 'anticipadas': 12, 'recall': 1.0, 'anticipacion_media_segundos': 55.329463000000004}}
+un_circuito {'ventanas': 40836, 'positivas': 166, 'umbral': 0.6604917643675179, 'TN': 40656, 'FP': 14, 'FN': 72, 'TP': 94, 'precision': 0.8703703703703703, 'recall': 0.5662650602409639, 'f1': 0.6861313868613139, 'average_precision': 0.831387909258641, 'ventanas_falsa_alarma_por_hora': 0.12342051131354687} {'entradas': {'evaluables': 11, 'anticipadas': 0, 'recall': 0.0, 'anticipacion_media_segundos': None}, 'salidas': {'evaluables': 12, 'anticipadas': 12, 'recall': 1.0, 'anticipacion_media_segundos': 43.662796333333326}}
+persistencia {'ventanas': 40836, 'positivas': 166, 'umbral': 0.5, 'TN': 40598, 'FP': 72, 'FN': 72, 'TP': 94, 'precision': 0.5662650602409639, 'recall': 0.5662650602409639, 'f1': 0.5662650602409639, 'average_precision': 0.3224192686113246, 'ventanas_falsa_alarma_por_hora': 0.6347340581839553} {'entradas': {'evaluables': 11, 'anticipadas': 0, 'recall': 0.0, 'anticipacion_media_segundos': None}, 'salidas': {'evaluables': 12, 'anticipadas': 0, 'recall': 0.0, 'anticipacion_media_segundos': None}}

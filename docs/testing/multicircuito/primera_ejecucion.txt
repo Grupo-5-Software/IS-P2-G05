@@ -1,0 +1,65 @@
+.......................................................F................ [ 72%]
+.................s..........                                             [100%]
+=================================== FAILURES ===================================
+___________ test_analisis_simulado_coincide_con_predicciones_offline ___________
+
+    def test_analisis_simulado_coincide_con_predicciones_offline():
+        p=Path('data/simulacion_multicircuito/test_multicircuito.csv');model=Path('models/estado_multicircuito_sim.joblib')
+        if not p.is_file() or not model.is_file():pytest.skip('Escenario local ausente')
+        api=APIREST();assert set(api.importar(p,None))=={'7',ANTERIOR}
+>       ini='2025-04-24T11:27:56Z';fin='2025-04-24T11:34:36Z';res=api.analizar('7',{'inicio':ini,'fin':fin});pred=[r for r in res['predichas'] if r['tipo']=='estado_ocupacion'];assert pred and all(r['modo']=='multicircuito_simulado' for r in pred)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multicircuito_estado.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/servidor/aPIREST.py:18: in analizar
+    return self._analisis.analizar(idDispositivo, tiempo)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/servidor/servicioAnalisis.py:17: in analizar
+    detectadas = self._motor.detectar(serie, tiempo)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/servidor/motorML.py:13: in detectar
+    inicio, fin, exacto = _limites(tiempo)
+                          ^^^^^^^^^^^^^^^^
+src/servidor/dispositivo.py:34: in _limites
+    return _instante(tiempo), None, True
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+valor = {'fin': '2025-04-24T11:34:36Z', 'inicio': '2025-04-24T11:27:56Z'}
+
+    def _instante(valor):
+        """Convierte un instante explícito con zona horaria a UTC."""
+        if not isinstance(valor, (str, pd.Timestamp)):
+>           raise ValueError("El instante debe ser un texto ISO 8601 o Timestamp")
+E           ValueError: El instante debe ser un texto ISO 8601 o Timestamp
+
+src/servidor/dispositivo.py:13: ValueError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                 Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------------------
+src/__init__.py                          0      0      0      0   100%
+src/acceso_datos/__init__.py             0      0      0      0   100%
+src/acceso_datos/lectorCSV.py           52      0     22      0   100%
+src/cliente/__init__.py                  0      0      0      0   100%
+src/cliente/_vista_estado.py            64      4     26      5    90%
+src/cliente/_visualizacion.py          127      9     68     13    88%
+src/cliente/vistaWeb.py                 37     14      8      1    53%
+src/servidor/__init__.py                 0      0      0      0   100%
+src/servidor/_multicircuito.py          18      3      4      2    77%
+src/servidor/_serializar.py             10      0     12      2    91%
+src/servidor/_series.py                156     13     60     10    87%
+src/servidor/aPIREST.py                 20      0      0      0   100%
+src/servidor/app.py                     42      2      6      2    92%
+src/servidor/canalIncidencias.py        18      0      6      2    92%
+src/servidor/dispositivo.py            110      9     56      9    89%
+src/servidor/motorML.py                 68      9     32      6    83%
+src/servidor/servicioAnalisis.py        22      1      6      2    89%
+src/servidor/servicioMediciones.py      69      0     36      2    98%
+----------------------------------------------------------------------
+TOTAL                                  813     64    342     56    88%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v1_integracion.py:113: Streamlit no está instalado en este entorno
+1 failed, 98 passed, 1 skipped in 17.73s
