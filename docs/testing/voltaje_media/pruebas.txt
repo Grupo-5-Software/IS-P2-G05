@@ -1,0 +1,19 @@
+test_avisos_en_eje_separado_del_voltaje (test_panel_zoom.TestPanelZoom.test_avisos_en_eje_separado_del_voltaje) ... ok
+test_solo_voltaje_y_sin_incidencias (test_panel_zoom.TestPanelZoom.test_solo_voltaje_y_sin_incidencias) ... ok
+test_tiempo_en_todas_las_graficas_y_slider_completo (test_panel_zoom.TestPanelZoom.test_tiempo_en_todas_las_graficas_y_slider_completo) ... ok
+test_zoom_no_cambia_datos_ni_magnitudes (test_panel_zoom.TestPanelZoom.test_zoom_no_cambia_datos_ni_magnitudes) ... ok
+test_abstencion_tras_hueco_y_horizonte (test_prediccion_voltaje.TestRegresionVoltaje.test_abstencion_tras_hueco_y_horizonte) ... ok
+test_caracteristicas_causales_con_sensor_anterior (test_prediccion_voltaje.TestRegresionVoltaje.test_caracteristicas_causales_con_sensor_anterior) ... ok
+test_objetivo_real_y_sin_inventar_lecturas (test_prediccion_voltaje.TestRegresionVoltaje.test_objetivo_real_y_sin_inventar_lecturas) ... ok
+test_separacion_no_cuenta_como_aviso (test_prediccion_voltaje.TestRegresionVoltaje.test_separacion_no_cuenta_como_aviso) ... ok
+test_traza_emision_objetivo_y_evaluacion (test_prediccion_voltaje.TestRegresionVoltaje.test_traza_emision_objetivo_y_evaluacion) ... ok
+test_emision_objetivo_y_evaluacion_individual_intactos (test_media_prediccion_voltaje.TestMediaPrediccionVoltaje.test_emision_objetivo_y_evaluacion_individual_intactos) ... ok
+test_filtros_no_incluyen_senales_ocultas (test_media_prediccion_voltaje.TestMediaPrediccionVoltaje.test_filtros_no_incluyen_senales_ocultas) ... ok
+test_media_aritmetica_por_canal_y_global (test_media_prediccion_voltaje.TestMediaPrediccionVoltaje.test_media_aritmetica_por_canal_y_global) ... ok
+test_panel_conserva_mediciones_y_preserva_zoom (test_media_prediccion_voltaje.TestMediaPrediccionVoltaje.test_panel_conserva_mediciones_y_preserva_zoom) ... ok
+test_sin_media_parcial_ni_union_de_huecos (test_media_prediccion_voltaje.TestMediaPrediccionVoltaje.test_sin_media_parcial_ni_union_de_huecos) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.203s
+
+OK

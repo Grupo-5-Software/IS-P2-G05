@@ -1,0 +1,12 @@
+['7', 'SIM-ANTERIOR-7']
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+{'detectadas': 150, 'predichas': 41375, 'pronosticosVoltaje': 41019} mediciones 27422
+Curvas medias por canal: [('Media prevista · canal A (+60 s)', 40955), ('Media prevista · canal B (+60 s)', 40978)]
+HTML saved
+Global media and four observed curves OK
+Verificación estructural con el conjunto de test multicircuito completo: 150 incidencias detectadas, 41375 predicciones previas, 41019 registros de regresión, 27422 mediciones. Se comprobó que la vista de zoom conserva puntos, rango del eje Y y cobertura del deslizador. En modo por canal existen 2 curvas de regresión; en modo global existe 1, con las 4 curvas medidas preservadas. No se manipuló el dataset ni se reentrenó el modelo. No se ejecutó el navegador/Streamlit en esta sesión; queda pendiente la prueba interactiva.

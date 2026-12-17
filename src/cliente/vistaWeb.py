@@ -15,6 +15,7 @@ import streamlit as st
 
 from ._vista_estado import _figura_estado, _figura_voltajes
 from ._visualizacion import _emparejar, _iso
+from ._voltaje_vista import _trazas_voltaje_previsto, _evaluar_voltajes
 
 _COLORES_AVISO = {
     'Acertado': '#15803d',
@@ -170,7 +171,7 @@ def _figura_panel(datos):
         return go.Figure()
     titulos = {
         'estado': 'Estado observado y anticipado a +60 segundos',
-        'voltajes': 'Voltajes medidos · saltos detectados y avisos previstos',
+        'voltajes': 'Voltajes medidos y previstos a +60 s · saltos y avisos',
         'incidencias': 'Incidencias y avisos predictivos',
     }
     alturas = {'estado': 290, 'voltajes': 310, 'incidencias': 205}
@@ -202,14 +203,15 @@ def _figura_panel(datos):
                 propiedades = traza.to_plotly_json()
                 propiedades.pop('type', None)
                 voltajes.append(go.Scatter(**propiedades))
+            regresion = _trazas_voltaje_previsto(d)
             medidos, previstos = _trazas_saltos(d, avisos)
-            for traza in voltajes + medidos:
+            for traza in voltajes + regresion + medidos:
                 fig.add_trace(traza, row=fila, col=1, secondary_y=False)
             for traza in previstos:
                 fig.add_trace(traza, row=fila, col=1, secondary_y=True)
             # El zoom modifica el tiempo, nunca la escala de voltaje. Se fija
             # con extremos finitos reales, sin confundir el indicador de aviso con V.
-            fig.update_yaxes(title_text='Voltaje (V)', range=_rango_voltaje(voltajes+medidos),
+            fig.update_yaxes(title_text='Voltaje (V)', range=_rango_voltaje(voltajes+regresion+medidos),
                              fixedrange=True, autorange=False, zeroline=False,
                              row=fila, col=1, secondary_y=False)
             fig.update_yaxes(range=[0, 1.12], autorange=False, fixedrange=True,
@@ -223,7 +225,11 @@ def _figura_panel(datos):
                              ticktext=['Saltos', 'Bloqueos', 'Avisos salto', 'Avisos bloqueo'],
                              range=[-.5, 3.5], fixedrange=True, autorange=False, row=fila, col=1)
     # Etiquetas temporales en todas las gráficas, no sólo en la inferior.
-    fig.update_xaxes(type='date', showticklabels=True, ticks='outside',
+    # Mantener dtick automático: Plotly recalcula marcas al ampliar.
+    # Más marcas principales en todos los ejes compartidos y subdivisiones
+    # suaves en voltajes, sin cambiar la frecuencia real de las mediciones.
+    fig.update_xaxes(type='date', tickmode='auto', nticks=16,
+                     showticklabels=True, ticks='outside',
                      ticklabeloverflow='hide past div', title_text='Tiempo UTC',
                      tickformatstops=[
                          dict(dtickrange=[None, 1000], value='%H:%M:%S.%L'),
@@ -232,6 +238,11 @@ def _figura_panel(datos):
                          dict(dtickrange=[3600000, 86400000], value='%d/%m %H:%M'),
                          dict(dtickrange=[86400000, None], value='%d/%m/%Y')],
                      showgrid=True, title_standoff=6)
+    if 'voltajes' in orden:
+        fig.update_xaxes(minor=dict(showgrid=True,
+                                    gridcolor='rgba(128,128,128,0.12)',
+                                    ticks='inside', ticklen=3),
+                         row=orden.index('voltajes')+1, col=1)
     completo = _limites_panel(datos, fig)
     if completo:
         visible = vista.get('rango') or completo
@@ -302,12 +313,35 @@ class VistaWeb:
         return self._pedir('PUT', f'/gestores/{gestor}/suscripciones/{quote(tipo, safe="")}')
 
     def dibujarLineas(self, datos):
+        vista = dict(datos.get('_vista', {}))
+        hay_voltajes = 'voltajes' in vista.get('secciones', ['estado','voltajes','incidencias'])
+        if hay_voltajes and datos.get('pronosticosVoltaje') and vista.get('canal','Ambos')=='Ambos':
+            global_ = st.checkbox('Unificar predicción de voltaje en una sola media',
+                                  value=vista.get('media_voltaje')=='global',
+                                  key='ttc_media_global_voltaje')
+            vista['media_voltaje'] = 'global' if global_ else 'canal'
+        datos = {**datos, '_vista': vista}
         fig = _figura_panel(datos)
         st.caption('Amplía o desplázate con la barra inferior. Doble clic: rango inicial. '
                    'Ver test completo: restaura todos los ejes de tiempo.')
         if 'voltajes' in datos.get('_vista', {}).get('secciones', ['estado', 'voltajes', 'incidencias']):
-            st.caption('En voltajes: × rojas = saltos medidos; triángulos = avisos de salto a +60 s '
-                       '(indicador del circuito, no una tensión predicha). Verde: acertado; '
-                       'naranja: falsa alarma; gris: no evaluable.')
+            st.caption('Voltaje: líneas continuas = mediciones; discontinuas = voltaje previsto a +60 s. '
+                       'Por defecto, una media por canal; puedes unificarlas en una media global. '
+                       'Se promedian las señales seleccionadas en cada instante, solo si están todas disponibles. '
+                       '× rojas = saltos medidos; triángulos = avisos de salto (no magnitudes en voltios).')
+            st.caption('Al ampliar aparecen marcas de tiempo más pequeñas, incluyendo segundos. '
+                       'Para ver todas las mediciones individuales, selecciona resolución Individual.')
+            if datos.get('pronosticosVoltaje'):
+                if datos.get('_vista', {}).get('objetivo'):
+                    st.caption('Eje temporal del pronóstico: fecha objetivo (emisión +60 s). Comparación directa con la medición futura.')
+                else:
+                    st.caption('Eje temporal del pronóstico: instante de emisión. La curva muestra qué voltaje se estima para dentro de 60 s; no es una medición desplazada.')
+            elif datos.get('_analizado'):
+                st.info('No hay pronósticos numéricos de voltaje para esta selección. Comprueba el modelo regresores_voltaje.joblib y vuelve a analizar.')
         st.plotly_chart(fig, use_container_width=True, config=_CONFIG_PANEL)
+        if datos.get('pronosticosVoltaje') and 'voltajes' in datos.get('_vista', {}).get('secciones', ['estado','voltajes','incidencias']):
+            st.subheader('Evaluación numérica del voltaje por señal')
+            st.caption('Error en voltios sobre la última lectura posterior a la emisión y hasta la fecha objetivo, '
+                       'con antigüedad máxima de 30 s. Las métricas abarcan el intervalo analizado, no el zoom.')
+            st.dataframe(_evaluar_voltajes(datos), use_container_width=True, hide_index=True)
         return fig

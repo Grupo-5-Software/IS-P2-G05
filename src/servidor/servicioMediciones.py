@@ -83,9 +83,11 @@ class ServicioMediciones:
         inicio, fin, exacto = _limites(tiempo)
         cobertura = {"inicioDatos": dispositivo.mediciones.time.min(), "finDatos": dispositivo.mediciones.time.max(),
                      "inicioSeleccion": inicio, "finSeleccion": fin, "exacto": exacto}
+        from ._voltaje import _separar_resultados
+        resultados = dispositivo.consultarResultados(tiempo)
+        separados = _separar_resultados(resultados['detectadas'], resultados['predichas'])
         return {"cobertura": _json(cobertura), "mediciones": _json(datos.to_dict("records")),
-                "porMinuto": _json(resumen),
-                **_json(dispositivo.consultarResultados(tiempo))}
+                "porMinuto": _json(resumen), **_json(separados)}
 
     def obtenerDispositivo(self, id):
         """Devuelve el dispositivo por ttc_id o lanza KeyError si no existe."""

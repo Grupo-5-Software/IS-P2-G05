@@ -23,4 +23,5 @@ class ServicioAnalisis:
         dispositivo.registrarResultados(detectadas, predichas)
         for incidencia in detectadas:
             self._canal.publicar(incidencia)
-        return {'detectadas':detectadas,'predichas':predichas}
+        from ._voltaje import _separar_resultados
+        return _separar_resultados(detectadas, predichas)

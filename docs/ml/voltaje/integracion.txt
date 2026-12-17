@@ -1,0 +1,25 @@
+Plotly 5.20.0
+['7', 'SIM-ANTERIOR-7']
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+regression counts: {'detectadas': 150, 'predichas': 41375, 'pronosticosVoltaje': 41019}
+measurements 27422
+Canal Receptor  Pronósticos  Evaluables  MAE (V)  RMSE (V)
+    a       R1        40932       20956   0.0155    0.0568
+    a       R2        40932       20956   0.0111    0.0493
+    b       R1        40954       20972   0.0163    0.0569
+    b       R2        40954       20972   0.0102    0.0538
+Legacy detection & predictions identical (float tolerance 1e-12)
+Forecast curve points 40955
+first observed transitions [Timestamp('2025-04-24 05:38:32.916564650+0000', tz='UTC'), Timestamp('2025-04-24 11:30:06.911455441+0000', tz='UTC'), Timestamp('2025-04-25 10:18:35.259118512+0000', tz='UTC'), Timestamp('2025-04-25 14:12:37.606759991+0000', tz='UTC'), Timestamp('2025-04-26 05:19:56.478057869+0000', tz='UTC')]
+Zoom/voltage range & full coverage identical
+HTML saved
+Comparación AST (métodos, firmas y atributos de instancia): MotorML, ServicioMediciones, ServicioAnalisis y VistaWeb sin cambios.
+SHA-256: estado_multicircuito_sim.joblib y modelos_ajuste.joblib idénticos a la versión anterior.
+Entorno de las pruebas: Python 3.12, pandas 2.2.3, numpy 2.3.5, scikit-learn 1.8.0, joblib 1.5.3. Plotly 5.20.0 disponible en este entorno (proyecto fija 6.5.2). Streamlit no instalado: las pruebas unitarias se ejecutaron con unittest y un módulo vacío para satisfacer la importación de Streamlit, sin iniciar navegador ni servidor Streamlit. Se verificó la clase APIREST y la salida de datos de gráfica, no se ejecutó el servidor HTTP completo.
+La primera ejecución de pruebas dio 8 OK y un KeyError de la propia prueba: solicitaba el segundo 70, anterior al calentamiento de 120 s. Se corrigió el instante de prueba a 120, sin cambiar el código del objetivo. La segunda ejecución dio 9 OK.
+En la comparación de predicciones anteriores, la igualdad exacta de floats falló por el orden de las sumas del bosque paralelo; se repitió con tolerancia numérica 1e-12, preservando IDs, textos, clases y conteos exactos. La comparación pasó.

@@ -29,6 +29,10 @@ class MotorML:
                 raise RuntimeError('No hay modelo entrenado. Ejecuta python -m scripts.entrenar_modelos')
             # Solo cargar artefactos locales de confianza.
             self.modeloEntrenado = joblib.load(ruta)
+            # Artefacto independiente; no sobrescribe los clasificadores existentes.
+            ruta_v = Path(os.environ.get('TTC_MODELO_VOLTAJE', carpeta/'regresores_voltaje.joblib'))
+            if ruta_v.is_file():
+                self.modeloEntrenado['regresores_voltaje'] = joblib.load(ruta_v)
         inicio, fin, exacto = _limites(tiempo)
         hasta = inicio if exacto else (fin-pd.Timedelta(nanoseconds=1) if fin is not None else None)
         if hasta is not None:
@@ -46,6 +50,7 @@ class MotorML:
             if fin is not None: x = x.loc[x.index<fin]
         if x.empty: return []
         b = self.modeloEntrenado
+        x_completo = x
         x = x.reindex(columns=b['columnas'])
         objetivos = tuple(t for t in OBJETIVOS if t in b['modelos'])
         dispositivo = str(serie.ttc_id.iloc[0]); predichas=[]
@@ -75,6 +80,9 @@ class MotorML:
                         objetivoEn=registro['hasta'],estadoObservado=int(x.estado_ultimo.iloc[i]),
                         probabilidadOcupacion=float(prob))
                 predichas.append(registro)
+        if 'regresores_voltaje' in b:
+            from ._voltaje import _registros_voltaje
+            predichas.extend(_registros_voltaje(b['regresores_voltaje'], x_completo, dispositivo, anterior_simulado))
         return sorted(predichas,key=lambda p:(p['emitidaEn'],p['tipo']))
 
     def esBloqueo(self, duracion):
